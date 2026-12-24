@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudamerica 2027</title>
+<meta name="claude:search" content="Cinque giri tra Patagonia e Ande da 15 a 20 giorni, tra aprile e maggio 2027. Mappa in rilievo 3D interattiva, galleria fotografica reale, teatro della quota, calendario, costi e prenotazioni.">
+<meta name="description" content="Cinque giri tra Patagonia e Ande, da 15 a 20 giorni, tra aprile e maggio 2027.">
+<meta name="theme-color" content="#B3201C">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="prog" aria-hidden="true"><i id="prog-fill"></i></div>
+<a class="salta" href="#calendario">Vai al calendario</a>
+
+<header class="apertura" id="inizio">
+  <div class="hero-eco" aria-hidden="true"><img id="hero-eco-img" src="" alt=""></div>
+  <div class="mappa" id="mappa" aria-hidden="true">
+    <div class="etichette" id="etichette"></div>
+  </div>
+  <div class="pin-card" id="pin-card" hidden aria-hidden="true">
+    <img id="pin-img" src="" alt="">
+    <div>
+      <strong id="pin-nome"></strong>
+      <span id="pin-meta"></span>
+    </div>
+  </div>
+  <div class="map-ctrls" id="map-ctrls" aria-label="Controlli mappa 3D">
+    <button type="button" id="m-zoom-in" aria-label="Avvicina mappa">+</button>
+    <button type="button" id="m-zoom-out" aria-label="Allontana mappa">−</button>
+    <button type="button" id="m-reset" aria-label="Reimposta vista 3D">Reset 3D</button>
+  </div>
+  <div class="scelta">
+    <h1>Cinque giri tra Patagonia e Ande</h1>
+    <p class="sotto">Aprile e maggio 2027, da 15 a 20 giorni, in due.</p>
+    <div class="giri" id="giri" role="radiogroup" aria-label="Scegli il giro"></div>
+  </div>
+</header>
+
+<nav class="barra" id="barra" aria-label="Sezioni">
+  <select id="barra-select" class="barra-select" aria-label="Cambia itinerario rapido"></select>
+  <div class="barra-links">
+    <a href="#calendario">Date</a><a href="#giorni">Giorni</a><a href="#quota">Quota</a><a href="#costi">Costi</a><a href="#prenotare">Prenotare</a>
+  </div>
+  <button type="button" class="barra-share" id="btn-share">Condividi</button>
+</nav>
+
+<main>
+  <section id="calendario" class="bianco">
+    <div class="riga reveal">
+      <h2>Le date</h2>
+      <p>Il congresso di Milano, 24-26 aprile, divide il periodo in due. Prima ci stanno la Patagonia e i laghi, dopo Siena il Perù e l’altopiano: è anche l’ordine giusto per il clima.</p>
+    </div>
+    <div class="cal reveal" id="cal"></div>
+    <p class="nota">Medie 2015-2025. In montagna il modello conta un po’ più pioggia del vero, e a mille metri più in alto ci sono circa sei gradi in meno.</p>
+  </section>
+
+  <section class="colore perche">
+    <h2 id="p-nome"></h2>
+    <dl id="p-dati"></dl>
+    <p class="grande" id="p-perche"></p>
+    <p id="p-contro"></p>
+  </section>
+
+  <section class="pellicola" aria-label="Fotografie del giro selezionato">
+    <div class="pellicola-vista">
+      <div class="pellicola-traccia" id="pellicola-traccia"></div>
+    </div>
+  </section>
+
+  <div id="giorni"></div>
+
+  <section id="quota" class="bianco">
+    <div class="riga reveal">
+      <h2>Quota</h2>
+      <p id="q-testo"></p>
+    </div>
+    <div class="quota-teatro reveal" id="quota-teatro">
+      <div class="qt-scena">
+        <img id="qt-img" src="" alt="">
+        <div class="qt-scrim" aria-hidden="true"></div>
+        <div class="qt-info">
+          <div class="qt-meta">
+            <span id="qt-giorno"></span>
+            <strong id="qt-titolo"></strong>
+          </div>
+          <div class="qt-numeri">
+            <div><span>Punto più alto</span><b id="qt-max"></b></div>
+            <div><span>Si dorme a</span><b id="qt-notte"></b></div>
+            <div class="qt-stato" id="qt-stato"></div>
+          </div>
+        </div>
+      </div>
+      <div class="qt-barra-wrap">
+        <div class="qt-soglia" id="qt-soglia" hidden><span>3.000 m</span></div>
+        <div class="qt-giorni" id="qt-giorni" role="tablist" aria-label="Seleziona il giorno per vedere la quota"></div>
+      </div>
+    </div>
+    <p class="nota" id="q-nota"></p>
+  </section>
+
+  <section id="costi" class="colore">
+    <div class="riga reveal">
+      <h2>Costi</h2>
+      <p>Stime a testa, dividendo in due camera e auto. Voli, parchi e trekking partono da prezzi trovati online, il resto è a spanne.</p>
+    </div>
+    <div class="conti reveal">
+      <div>
+        <div class="totale"><b id="c-tot"></b><span id="c-sotto"></span></div>
+        <div class="stile" id="c-stile" role="radiogroup" aria-label="Come si dorme e si mangia">
+          <button type="button" role="radio" data-s="0">Ostelli e supermercato</button><button type="button" role="radio" data-s="1">Doppia semplice</button><button type="button" role="radio" data-s="2">Comodi</button>
+        </div>
+        <div id="c-extra" class="extra"></div>
+      </div>
+      <div id="c-voci" class="voci"></div>
+    </div>
+    <h3>I cinque giri a confronto</h3>
+    <div id="c-confronto" class="confronto"></div>
+
+    <div class="due-giri reveal" id="due-giri">
+      <h3>Confronta due giri affiancati</h3>
+      <div class="due-grid">
+        <div class="due-col">
+          <select id="cmp-a" class="due-select" aria-label="Primo giro da confrontare"></select>
+          <div id="cmp-body-a" class="due-body"></div>
+        </div>
+        <div class="due-col">
+          <select id="cmp-b" class="due-select" aria-label="Secondo giro da confrontare"></select>
+          <div id="cmp-body-b" class="due-body"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prenotare" class="bianco">
+    <div class="riga reveal">
+      <h2>Cosa prenotare</h2>
+      <p id="b-conta"></p>
+    </div>
+    <ol class="lista reveal" id="b-lista"></ol>
+    <h3>Da sapere prima</h3>
+    <div class="sapere reveal" id="b-sapere"></div>
+  </section>
+
+  <section class="bianco zaino">
+    <h2>Lo zaino</h2>
+    <div class="cose reveal" id="cose"></div>
+  </section>
+</main>
+
+<footer class="colore">
+  <details><summary>Fonti</summary><ul id="fonti"></ul></details>
+  <details><summary>Fotografie</summary><p>Da Wikimedia Commons, ridimensionate. Il ritaglio dipende dallo schermo.</p><ul id="crediti"></ul></details>
+  <p>Informazioni controllate il 24 dicembre 2026. Orari, prezzi e regole vanno riguardati prima di pagare.</p>
+  <p><a href="#inizio">Torna alla mappa</a></p>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotografia a schermo intero" hidden>
+  <button type="button" class="lb-close" id="lb-close" aria-label="Chiudi">&times;</button>
+  <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto precedente">&#8249;</button>
+  <figure class="lb-fig">
+    <img id="lb-img" src="" alt="">
+    <figcaption><span id="lb-cap"></span><small id="lb-cred"></small><em id="lb-num"></em></figcaption>
+  </figure>
+  <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto successiva">&#8250;</button>
+</div>
+
+<script src="dati.js"></script>
+<script src="foto.js"></script>
+<script src="mappa/three.js" defer></script>
+<script src="mappa/mappa.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
