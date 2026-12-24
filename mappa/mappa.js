@@ -70,10 +70,9 @@ window.creaMappa = async function (box, etichette) {
       new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: .98 })
     );
     beaconHalo = new T.Mesh(
-      new T.RingGeometry(r * 1.4, r * 2.5, 28),
-      new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, depthTest: false, transparent: true, opacity: .55 })
+      new T.SphereGeometry(r * 1.9, 14, 10),
+      new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true, opacity: .35 })
     );
-    beaconHalo.rotation.x = -Math.PI / 2;
     beaconCore.renderOrder = 5;
     beaconHalo.renderOrder = 4;
     beaconGroup.add(beaconCore);
@@ -244,9 +243,11 @@ window.creaMappa = async function (box, etichette) {
         const localT = segFloat - idx;
         const pos = routeCurves[idx].getPoint(localT);
         beaconGroup.position.copy(pos);
-        const pulse = 1 + ((ora * 0.0018) % 1) * 0.9;
-        beaconHalo.scale.setScalar(pulse);
-        beaconHalo.material.opacity = 0.65 * (1 - ((ora * 0.0018) % 1));
+        if (beaconHalo) {
+          const pulse = 1 + ((ora * 0.0018) % 1) * 0.9;
+          beaconHalo.scale.setScalar(pulse);
+          beaconHalo.material.opacity = 0.45 * (1 - ((ora * 0.0018) % 1));
+        }
       } else if (beaconGroup) {
         beaconGroup.visible = false;
       }
