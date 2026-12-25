@@ -61,13 +61,18 @@ function animaEuro(el, target) {
 }
 
 /* ---- sole: alba e tramonto reali, ora locale + frazioni 0..1 per barra luce ---- */
-const FUSO = { ba: -3, calafate: -3, chalten: -3, natales: -3, paine: -3, bariloche: -3, sanpedro: -4, scl: -4, uyuni: -4, lapaz: -4, cusco: -5, machu: -5, huaraz: -5, lima: -5 };
+const FUSO = {
+  ba: -3, calafate: -3, chalten: -3, natales: -3, paine: -3, bariloche: -3,
+  ushuaia: -3, coyhaique: -3, castillo: -3, tranquilo: -3, chacabuco: -3, queulat: -3,
+  salta: -3, humahuaca: -3, cafayate: -3, iguazu: -3,
+  sanpedro: -4, scl: -4, uyuni: -4, rapanui: -6
+};
 function sole(id, d) {
-  const L = LUOGHI[id], r = Math.PI / 180, n = (d - Date.UTC(d.getUTCFullYear(), 0, 0)) / GIORNO, g = 2 * Math.PI / 365 * (n - .5);
+  const L = LUOGHI[id], lon = L.realLon ?? L.lon, r = Math.PI / 180, n = (d - Date.UTC(d.getUTCFullYear(), 0, 0)) / GIORNO, g = 2 * Math.PI / 365 * (n - .5);
   const eq = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
   const de = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g);
   const ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(L.lat * r) * Math.cos(de)) - Math.tan(L.lat * r) * Math.tan(de)) / r;
-  const mezzo = 720 - 4 * L.lon - eq + FUSO[id] * 60;
+  const mezzo = 720 - 4 * lon - eq + (FUSO[id] ?? -3) * 60;
   const alba = Math.round((mezzo - 4 * ha) / 5) * 5;
   const tram = Math.round((mezzo + 4 * ha) / 5) * 5;
   const o = m => `${m / 60 | 0}:${String(m % 60).padStart(2, '0')}`;
@@ -321,7 +326,10 @@ function mostra(v, muovi) {
   }
 
   // Eco fotografico in apertura: immagine simbolo del giro (non l'aeroporto di arrivo!)
-  const HERO_FOTO = { patagonia: 'fitzroy', laghi: 'bariloche', deserto: 'salar' };
+  const HERO_FOTO = {
+    patagonia: 'fitzroy', laghi: 'bariloche', deserto: 'salar',
+    carretera: 'castillo', ushuaia: 'esmeralda', noa: 'hornocal', rapanui: 'moai'
+  };
   const firstFoto = HERO_FOTO[v.id] || v.tappe.find(t => t.foto)?.foto || 'fitzroy';
   const eco = $('#hero-eco-img');
   if (eco && FOTO[firstFoto] && eco.getAttribute('src') !== FOTO[firstFoto].f) {

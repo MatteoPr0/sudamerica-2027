@@ -183,5 +183,110 @@ const FOTO = {
   "lic": "CC BY-SA 4.0",
   "licu": "https://creativecommons.org/licenses/by-sa/4.0",
   "u": "https://commons.wikimedia.org/wiki/File:Iglesia_de_la_Compa%C3%B1%C3%ADa_de_Jes%C3%BAs,_Plaza_de_Armas,_Cusco,_Per%C3%BA,_2015-07-31,_DD_74.JPG"
+ },
+ "castillo": {
+  "f": "foto/castillo.jpg",
+  "alt": "Le guglie del Cerro Castillo lungo la Carretera Austral",
+  "a": "LBM1948",
+  "lic": "CC BY-SA 4.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Cerro_Castillo_6.jpg"
+ },
+ "marmol": {
+  "f": "foto/marmol.jpg",
+  "alt": "Le Capillas de Mármol sul lago General Carrera",
+  "a": "Wescottm",
+  "lic": "CC BY 4.0",
+  "licu": "https://creativecommons.org/licenses/by/4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Cuevas_de_M%C3%A1rmol_(Marble_Caves),_Patagonia,_Chile.jpg"
+ },
+ "chacabuco": {
+  "f": "foto/chacabuco.jpg",
+  "alt": "L’autunno nel Parque Nacional Patagonia, Valle Chacabuco",
+  "a": "Natalia Reyes Escobar",
+  "lic": "CC BY-SA 4.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Oto%C3%B1o_en_el_Parque_Nacional_Patagonia.jpg"
+ },
+ "queulat": {
+  "f": "foto/queulat.jpg",
+  "alt": "Il Ventisquero Colgante nel Parque Nacional Queulat",
+  "p": "50% 34%",
+  "a": "Natalia Reyes Escobar",
+  "lic": "CC BY-SA 4.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Ventisquero_Colgante_Parque_Nacional_Queulat.jpg"
+ },
+ "ushuaia": {
+  "f": "foto/ushuaia.jpg",
+  "alt": "Boschi di lenga in autunno nel Parco Tierra del Fuego",
+  "a": "Joachin Pietsch",
+  "lic": "CC BY-SA 2.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:PN_Tierra_del_Fuego_(Automne).jpg"
+ },
+ "esmeralda": {
+  "f": "foto/esmeralda.jpg",
+  "alt": "La Laguna Esmeralda sopra Ushuaia",
+  "a": "Deensel",
+  "lic": "CC BY 2.0",
+  "licu": "https://creativecommons.org/licenses/by/2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Laguna_Esmeralda,_Tierra_Del_Fuego_(26824413578).jpg"
+ },
+ "pinguini": {
+  "f": "foto/pinguini.jpg",
+  "alt": "Pinguini su Isla Martillo nel Canale di Beagle",
+  "a": "Horacio_Fernandez",
+  "lic": "CC BY 3.0",
+  "licu": "https://creativecommons.org/licenses/by/3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Pinguinera_de_Isla_Martillo,_Canal_de_Beagle._-_panoramio_(5).jpg"
+ },
+ "hornocal": {
+  "f": "foto/hornocal.jpg",
+  "alt": "La Serranía de Hornocal, il Cerro de los 14 Colores",
+  "a": "Bernard Gagnon",
+  "lic": "CC BY-SA 4.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Serran%C3%ADa_de_Hornocal_08.jpg"
+ },
+ "purmamarca": {
+  "f": "foto/purmamarca.jpg",
+  "alt": "Purmamarca e il Cerro de los Siete Colores",
+  "a": "Elvis Boaventura",
+  "lic": "CC BY 3.0",
+  "licu": "https://creativecommons.org/licenses/by/3.0",
+  "u": "https://commons.wikimedia.org/wiki/File:Purmamarca_-_Cerro_de_los_siete_colores_-_panoramio.jpg"
+ },
+ "cafayate": {
+  "f": "foto/cafayate.jpg",
+  "alt": "La Quebrada de las Conchas verso Cafayate",
+  "a": "miroab",
+  "lic": "CC BY-SA 2.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/2.0",
+  "u": "https://commons.wikimedia.org/wiki/File:86-Quebrada_de_las_Conchas_Salta.jpg"
+ },
+ "iguazu": {
+  "f": "foto/iguazu.jpg",
+  "alt": "La Garganta del Diablo alle cascate di Iguazú",
+  "a": "Nataliaeconomia2008",
+  "lic": "CC BY-SA 4.0",
+  "licu": "https://creativecommons.org/licenses/by-sa/4.0",
+  "u": "https://commons.wikimedia.org/wiki/File:CATARATAS_DEL_IGUAZU._GARGANTA_DEL_DIABLO.jpg"
+ },
+ "moai": {
+  "f": "foto/moai.jpg",
+  "alt": "I quindici Moai di Ahu Tongariki a Rapa Nui",
+  "a": "Rivi",
+  "lic": "CC BY-SA 3.0",
+  "licu": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "u": "https://commons.wikimedia.org/wiki/File:Ahu_Tongariki.jpg"
+ },
+ "ranoraraku": {
+  "f": "foto/ranoraraku.jpg",
+  "alt": "La cava vulcanica di Rano Raraku a Rapa Nui",
+  "a": "Rivi",
+  "lic": "CC BY-SA 3.0",
+  "licu": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "u": "https://commons.wikimedia.org/wiki/File:Rano_Raraku_quarry.jpg"
  }
 };
