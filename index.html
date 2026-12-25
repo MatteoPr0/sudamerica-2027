@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudamerica 2027</title>
-<meta name="claude:search" content="Cinque giri tra Patagonia e Ande da 15 a 20 giorni, tra aprile e maggio 2027. Mappa in rilievo 3D interattiva, galleria fotografica reale, teatro della quota, calendario, costi e prenotazioni.">
-<meta name="description" content="Cinque giri tra Patagonia e Ande, da 15 a 20 giorni, tra aprile e maggio 2027.">
+<meta name="claude:search" content="Cinque giri tra Patagonia e Ande da 15 a 20 giorni, tra fine marzo e maggio 2027. Mappa in rilievo 3D interattiva, galleria fotografica reale, teatro della quota, calendario, costi e prenotazioni.">
+<meta name="description" content="Cinque giri tra Patagonia e Ande, da 15 a 20 giorni, tra fine marzo e maggio 2027.">
 <meta name="theme-color" content="#B3201C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3201C'/%3E%3Cpath d='M10 48L27 20l9 14 6-9 12 23H10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,6 +16,7 @@
 
 <header class="apertura" id="inizio">
   <div class="hero-eco" aria-hidden="true"><img id="hero-eco-img" src="" alt=""></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
   <div class="mappa" id="mappa" aria-hidden="true">
     <div class="etichette" id="etichette"></div>
   </div>
@@ -26,19 +28,25 @@
     </div>
   </div>
   <div class="map-ctrls" id="map-ctrls" aria-label="Controlli mappa 3D">
+    <span class="map-hint" id="map-hint">Trascina il rilievo 3D</span>
     <button type="button" id="m-zoom-in" aria-label="Avvicina mappa">+</button>
     <button type="button" id="m-zoom-out" aria-label="Allontana mappa">−</button>
     <button type="button" id="m-reset" aria-label="Reimposta vista 3D">Reset 3D</button>
   </div>
   <div class="scelta">
+    <p class="eyebrow">Sudamerica · Fine marzo – maggio 2027</p>
     <h1>Cinque giri tra Patagonia e Ande</h1>
-    <p class="sotto">Aprile e maggio 2027, da 15 a 20 giorni, in due.</p>
+    <p class="sotto">Da 15 a 20 giorni, in due — con Pasquetta che fa risparmiare un giorno di ferie.</p>
     <div class="giri" id="giri" role="radiogroup" aria-label="Scegli il giro"></div>
+    <a class="scroll-cue" href="#calendario"><span>Calendario, tappe e costi</span><i aria-hidden="true">↓</i></a>
   </div>
 </header>
 
 <nav class="barra" id="barra" aria-label="Sezioni">
-  <select id="barra-select" class="barra-select" aria-label="Cambia itinerario rapido"></select>
+  <div class="barra-pick">
+    <span class="barra-dot" aria-hidden="true"></span>
+    <select id="barra-select" class="barra-select" aria-label="Cambia itinerario rapido"></select>
+  </div>
   <div class="barra-links">
     <a href="#calendario">Date</a><a href="#giorni">Giorni</a><a href="#quota">Quota</a><a href="#costi">Costi</a><a href="#prenotare">Prenotare</a>
   </div>
@@ -49,17 +57,27 @@
   <section id="calendario" class="bianco">
     <div class="riga reveal">
       <h2>Le date</h2>
-      <p>Il congresso di Milano, 24-26 aprile, divide il periodo in due. Prima ci stanno la Patagonia e i laghi, dopo Siena il Perù e l’altopiano: è anche l’ordine giusto per il clima.</p>
+      <p>Esclusi il 15 e il 17–18 aprile, prima del congresso di Milano (24–26 aprile), Patagonia e laghi scivolano su fine marzo – inizio aprile: con Pasquetta (29 marzo) si risparmia un giorno di ferie e si rientra domenica 11 aprile. Dopo Siena (7–8 maggio) restano Perù e altopiano.</p>
+    </div>
+    <div class="cal-legenda reveal" aria-hidden="true">
+      <span><i class="lg-we"></i>Weekend</span>
+      <span><i class="lg-fe"></i>Pasquetta (29 mar)</span>
+      <span><i class="lg-imp"></i>Date escluse e congressi</span>
     </div>
     <div class="cal reveal" id="cal"></div>
-    <p class="nota">Medie 2015-2025. In montagna il modello conta un po’ più pioggia del vero, e a mille metri più in alto ci sono circa sei gradi in meno.</p>
+    <p class="nota">Medie 2015–2025 (ERA5). Le colonne evidenziate corrispondono alle decadi del giro selezionato. In montagna il modello conta un po’ più pioggia del vero, e a mille metri più in alto ci sono circa sei gradi in meno.</p>
   </section>
 
   <section class="colore perche">
     <h2 id="p-nome"></h2>
     <dl id="p-dati"></dl>
-    <p class="grande" id="p-perche"></p>
-    <p id="p-contro"></p>
+    <div class="perche-testi">
+      <p class="grande" id="p-perche"></p>
+      <div class="contro-box">
+        <span class="contro-lbl">Da mettere in conto</span>
+        <p id="p-contro"></p>
+      </div>
+    </div>
   </section>
 
   <section class="pellicola" aria-label="Fotografie del giro selezionato">
@@ -105,7 +123,7 @@
       <p>Stime a testa, dividendo in due camera e auto. Voli, parchi e trekking partono da prezzi trovati online, il resto è a spanne.</p>
     </div>
     <div class="conti reveal">
-      <div>
+      <div class="conti-card">
         <div class="totale"><b id="c-tot"></b><span id="c-sotto"></span></div>
         <div class="stile" id="c-stile" role="radiogroup" aria-label="Come si dorme e si mangia">
           <button type="button" role="radio" data-s="0">Ostelli e supermercato</button><button type="button" role="radio" data-s="1">Doppia semplice</button><button type="button" role="radio" data-s="2">Comodi</button>
@@ -120,11 +138,11 @@
     <div class="due-giri reveal" id="due-giri">
       <h3>Confronta due giri affiancati</h3>
       <div class="due-grid">
-        <div class="due-col">
+        <div class="due-col" id="cmp-col-a">
           <select id="cmp-a" class="due-select" aria-label="Primo giro da confrontare"></select>
           <div id="cmp-body-a" class="due-body"></div>
         </div>
-        <div class="due-col">
+        <div class="due-col" id="cmp-col-b">
           <select id="cmp-b" class="due-select" aria-label="Secondo giro da confrontare"></select>
           <div id="cmp-body-b" class="due-body"></div>
         </div>
@@ -135,7 +153,10 @@
   <section id="prenotare" class="bianco">
     <div class="riga reveal">
       <h2>Cosa prenotare</h2>
-      <p id="b-conta"></p>
+      <div class="b-stato">
+        <p id="b-conta"></p>
+        <div class="b-prog" aria-hidden="true"><i id="b-prog-fill"></i></div>
+      </div>
     </div>
     <ol class="lista reveal" id="b-lista"></ol>
     <h3>Da sapere prima</h3>
@@ -151,7 +172,7 @@
 <footer class="colore">
   <details><summary>Fonti</summary><ul id="fonti"></ul></details>
   <details><summary>Fotografie</summary><p>Da Wikimedia Commons, ridimensionate. Il ritaglio dipende dallo schermo.</p><ul id="crediti"></ul></details>
-  <p>Informazioni controllate il 24 dicembre 2026. Orari, prezzi e regole vanno riguardati prima di pagare.</p>
+  <p>Informazioni controllate il 25 dicembre 2026. Orari, prezzi e regole vanno riguardati prima di pagare.</p>
   <p><a href="#inizio">Torna alla mappa</a></p>
 </footer>
 

@@ -6,7 +6,26 @@ const f = (d, o) => d.toLocaleDateString('it-IT', { timeZone: 'UTC', ...o });
 const euro = n => (Math.round(n / 10) * 10).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 const metri = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' m';
 const durata = v => (utc(v.a) - utc(v.da)) / GIORNO + 1;
-const periodo = v => { const a = utc(v.da), b = utc(v.a); return `${f(a, { weekday: 'short' })} ${a.getUTCDate()} – ${f(b, { weekday: 'short' })} ${b.getUTCDate()} ${f(b, { month: 'long' })}`; };
+const periodo = v => {
+  const a = utc(v.da), b = utc(v.a);
+  if (a.getUTCMonth() === b.getUTCMonth()) {
+    return `${f(a, { weekday: 'short' })} ${a.getUTCDate()} – ${f(b, { weekday: 'short' })} ${b.getUTCDate()} ${f(b, { month: 'long' })}`;
+  }
+  return `${f(a, { weekday: 'short' })} ${a.getUTCDate()} ${f(a, { month: 'short' })} – ${f(b, { weekday: 'short' })} ${b.getUTCDate()} ${f(b, { month: 'short' })}`;
+};
+const periodoBreve = (v, mFmt = 'short') => {
+  const a = utc(v.da), b = utc(v.a);
+  if (a.getUTCMonth() === b.getUTCMonth()) {
+    return `${a.getUTCDate()}–${b.getUTCDate()} ${f(b, { month: mFmt })}`;
+  }
+  return `${a.getUTCDate()} ${f(a, { month: 'short' })} – ${b.getUTCDate()} ${f(b, { month: 'short' })}`;
+};
+const dataCorta = v => {
+  const a = utc(v.da), b = utc(v.a);
+  return a.getUTCMonth() === b.getUTCMonth()
+    ? `${a.getUTCDate()}–${b.getUTCDate()}`
+    : `${a.getUTCDate()}/${a.getUTCMonth() + 1}–${b.getUTCDate()}/${b.getUTCMonth() + 1}`;
+};
 const salva = (k, x) => { try { localStorage.setItem('sudamerica27:' + k, JSON.stringify(x)); } catch {} };
 const leggi = (k, d) => { try { return JSON.parse(localStorage.getItem('sudamerica27:' + k)) ?? d; } catch { return d; } };
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,20 +105,33 @@ $('#barra-select').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.
 $('#cmp-a').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.nome)}</option>`).join('');
 $('#cmp-b').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.nome)}</option>`).join('');
 
-/* ---- calendario ---- */
+/* ---- calendario (20 marzo – 31 maggio 2027) ---- */
 {
-  const T0 = utc('2027-04-01'), N = 61, pos = s => (utc(s) - T0) / GIORNO, pc = n => (n / N * 100).toFixed(3) + '%';
-  let h = `<div class="lab vuota"></div><div class="pista mesi"><b style="left:0">Aprile</b><b style="left:${pc(30)}">Maggio</b>`;
-  for (let i = 0; i < N; i++) { const d = new Date(+T0 + i * GIORNO); if (d.getUTCDay() === 1 || i === 0) h += `<span style="left:${pc(i)}">${d.getUTCDate()}</span>`; }
+  const T0 = utc('2027-03-20'), N = 73, pos = s => (utc(s) - T0) / GIORNO, pc = n => (n / N * 100).toFixed(3) + '%';
+  const festivi = typeof FESTIVI !== 'undefined' ? FESTIVI : [];
+  let h = `<div class="lab vuota"></div><div class="pista mesi" style="--giorni:${N}"><b style="left:0"><span class="m-full">Marzo</span><span class="m-short">Mar</span></b><b style="left:${pc(pos('2027-04-01'))}"><span class="m-full">Aprile</span><span class="m-short">Apr</span></b><b style="left:${pc(pos('2027-05-01'))}"><span class="m-full">Maggio</span><span class="m-short">Mag</span></b>`;
+  for (let i = 0; i < N; i++) {
+    const d = new Date(+T0 + i * GIORNO);
+    if (d.getUTCDay() === 1) h += `<span style="left:${pc(i)}">${d.getUTCDate()}</span>`;
+  }
   h += '</div>';
   const imp = IMPEGNI.map(m => `<s class="imp" style="left:${pc(pos(m.da))};width:${pc(pos(m.a) - pos(m.da) + 1)}"></s>`).join('');
-  h += VIAGGI.map(v => `<div class="lab">${esc(v.nome)}<small>${v.ferie} giorni di ferie</small></div><div class="pista v">${imp}<button type="button" class="barretta" data-id="${v.id}" data-corto="${utc(v.da).getUTCDate()}–${utc(v.a).getUTCDate()}" aria-label="${esc(v.nome)}, ${periodo(v)}" style="left:${pc(pos(v.da))};width:${pc(durata(v))};background:${v.colore};color:${v.testo}"><span>${durata(v)} giorni</span><span>${periodo(v)}</span></button></div>`).join('');
+  const fest = festivi.map(fe => `<s class="fest" title="${esc(fe.nome)}" style="left:${pc(pos(fe.data))};width:${pc(1)}"></s>`).join('');
+  h += VIAGGI.map(v => `<div class="lab">${esc(v.nome)}<small>${v.ferie} giorni di ferie</small></div><div class="pista v">${fest}${imp}<button type="button" class="barretta" data-id="${v.id}" data-corto="${dataCorta(v)}" title="${esc(v.nome)} · ${periodo(v)}" aria-label="${esc(v.nome)}, ${periodo(v)}" style="left:${pc(pos(v.da))};width:${pc(durata(v))};background:${v.colore};color:${v.testo}"><span>${durata(v)} gg</span><span>${periodo(v)}</span></button></div>`).join('');
   h += '<div class="fondo">';
   for (let i = 0; i < N; i++) if ([0, 6].includes(new Date(+T0 + i * GIORNO).getUTCDay())) h += `<i style="left:${pc(i)};width:${pc(1)}"></i>`;
-  h += IMPEGNI.map(m => `<u style="left:${pc(pos(m.da))};width:${pc(pos(m.a) - pos(m.da) + 1)}"><span>${esc(m.nome)}</span></u>`).join('') + '</div><p class="solo-tel">Le strisce sono i congressi di Milano e di Siena.</p><div class="spazio"></div>';
-  h += `<div class="lab">Che tempo fa<small>giorno / notte, giorni con pioggia</small></div><div class="pista dec testa" id="clima-testa">${CLIMA.colonne.map((c, i) => `<div data-col="${i}">${c}</div>`).join('')}</div>`;
-  const tinta = p => { const k = p / 100; return `rgb(${[0, 1, 2].map(i => Math.round([252, 238, 190][i] + ([92, 150, 190][i] - [252, 238, 190][i]) * Math.min(1, k * 1.15))).join()})`; };
-  h += CLIMA.righe.map(r => `<div class="lab">${r.nome}<small>${r.quota}</small></div><div class="pista dec">${r.v.map((c, i) => `<div style="background:${tinta(c[2])}"><b>${c[0]}°<u> </u>/<u> </u>${c[1]}°</b><span><u>piove </u>${c[2]}%</span><span>luce ${r.luce[i]} h</span></div>`).join('')}</div>`).join('');
+  h += `<em class="mese-sep" style="left:${pc(pos('2027-04-01'))}"></em><em class="mese-sep" style="left:${pc(pos('2027-05-01'))}"></em>`;
+  h += festivi.map(fe => `<b class="festivo" style="left:${pc(pos(fe.data))};width:${pc(1)}"><span>${esc(fe.nome)}</span></b>`).join('');
+  h += IMPEGNI.map(m => `<u style="left:${pc(pos(m.da))};width:${pc(pos(m.a) - pos(m.da) + 1)}"></u>`).join('');
+  h += IMPEGNI.filter(m => m.nome).map(m => {
+    const da = pos(m.etichettaDa || m.da), a = pos(m.etichettaA || m.a);
+    return `<span class="imp-lbl" style="left:${pc(da + (a - da + 1) / 2)}">${esc(m.nome)}</span>`;
+  }).join('');
+  h += '</div><p class="solo-tel">Le strisce sono le date escluse (15, 17–18 apr) e i congressi di Milano e Siena.</p><div class="spazio"></div>';
+  const nCol = CLIMA.colonne.length;
+  h += `<div class="lab">Che tempo fa<small>giorno / notte, giorni con pioggia</small></div><div class="pista dec testa" id="clima-testa" style="--cols:${nCol}">${CLIMA.colonne.map((c, i) => `<div data-col="${i}">${c}</div>`).join('')}</div>`;
+  const tinta = p => { const k = p / 100; return `rgb(${[0, 1, 2].map(i => Math.round([252, 240, 198][i] + ([88, 146, 188][i] - [252, 240, 198][i]) * Math.min(1, k * 1.12))).join()})`; };
+  h += CLIMA.righe.map(r => `<div class="lab">${r.nome}<small>${r.quota}</small></div><div class="pista dec clima-riga" style="--cols:${nCol}">${r.v.map((c, i) => `<div data-col="${i}" style="background:${tinta(c[2])}"><b>${c[0]}°<u> </u>/<u> </u>${c[1]}°</b><span><u>piove </u>${c[2]}%</span><span>luce ${r.luce[i]} h</span></div>`).join('')}</div>`).join('');
   $('#cal').innerHTML = h;
 }
 
@@ -132,14 +164,16 @@ function costi() {
 
 function renderConfrontoDue() {
   const idA = $('#cmp-a').value, idB = $('#cmp-b').value;
-  const fill = (id, boxId) => {
+  const fill = (id, boxId, colId) => {
     const v = VIAGGI.find(x => x.id === id) || VIAGGI[0];
     const G = v.tappe.flatMap(t => t.giorni);
     const lunghi = G.filter(g => g.cam && !/bici/.test(g.cam) && +g.cam.match(/\d+/)[0] > 15).length;
     const tot = totaleGiro(v, stile);
+    const colEl = $(colId);
+    if (colEl) colEl.style.setProperty('--col-c', v.colore);
     $(boxId).innerHTML = `
       <dl>
-        <div><dt>Date</dt><dd>${utc(v.da).getUTCDate()}–${utc(v.a).getUTCDate()} ${f(utc(v.a), { month: 'short' })}</dd></div>
+        <div><dt>Date</dt><dd>${periodoBreve(v, 'short')}</dd></div>
         <div><dt>Ferie / durata</dt><dd>${v.ferie} / ${durata(v)} gg</dd></div>
         <div><dt>Quota max</dt><dd>${metri(Math.max(...G.map(g => g.m)))}</dd></div>
         <div><dt>Stima a testa</dt><dd>${euro(tot)}</dd></div>
@@ -150,8 +184,8 @@ function renderConfrontoDue() {
       <p class="due-contro"><strong>Limite:</strong> ${esc(v.contro)}</p>
     `;
   };
-  fill(idA, '#cmp-body-a');
-  fill(idB, '#cmp-body-b');
+  fill(idA, '#cmp-body-a', '#cmp-col-a');
+  fill(idB, '#cmp-body-b', '#cmp-col-b');
 }
 $('#cmp-a').addEventListener('change', renderConfrontoDue);
 $('#cmp-b').addEventListener('change', renderConfrontoDue);
@@ -181,28 +215,33 @@ function quota() {
   wrap.innerHTML = days.map((g, i) => {
     const sleepH = Math.max(2, (g.n / MAX) * 120);
     const maxH = Math.max(sleepH, (g.m / MAX) * 120);
-    return `<button type="button" role="tab" class="qt-col" data-qi="${i}" aria-label="${f(g.d, { day: 'numeric', month: 'long' })}, ${esc(g.t)}">
+    const showM = i === 0 || g.d.getUTCDate() === 1;
+    return `<button type="button" role="tab" class="qt-col${showM ? ' is-mese' : ''}" data-qi="${i}" aria-label="${f(g.d, { day: 'numeric', month: 'long' })}, ${esc(g.t)}">
       ${g.m > g.n + 60 ? `<span class="qt-stem" style="bottom:${22 + sleepH}px;height:${maxH - sleepH}px;"></span>` : ''}
       ${g.m > 60 ? `<span class="qt-dot" style="bottom:${22 + maxH - 4.5}px;"></span>` : ''}
       <span class="qt-sleep" style="height:${sleepH}px;"></span>
-      <span class="qt-d">${g.d.getUTCDate()}</span>
+      <span class="qt-d">${g.d.getUTCDate()}${showM ? `<small>${f(g.d, { month: 'short' })}</small>` : ''}</span>
     </button>`;
   }).join('');
 
+  let curIdx = 0;
   const mostraGiorno = i => {
     const g = days[i];
     if (!g) return;
+    curIdx = i;
     wrap.querySelectorAll('.qt-col').forEach((c, k) => {
       c.classList.toggle('is-active', k === i);
       c.setAttribute('aria-selected', String(k === i));
+      c.tabIndex = k === i ? 0 : -1;
     });
     const F = FOTO[g.foto] || FOTO.fitzroy;
     const im = $('#qt-img');
     if (im.getAttribute('src') !== F.f) {
-      im.style.opacity = '0.25';
+      im.style.opacity = '0.28';
+      im.onload = () => { im.style.opacity = '1'; };
       im.src = F.f;
       im.alt = F.alt;
-      im.onload = () => { im.style.opacity = '1'; };
+      if (im.complete) im.style.opacity = '1';
     }
     $('#qt-giorno').textContent = `${f(g.d, { weekday: 'long', day: 'numeric', month: 'long' })}`;
     $('#qt-titolo').textContent = g.t;
@@ -229,22 +268,38 @@ function quota() {
     btn.addEventListener('focus', () => mostraGiorno(k));
     btn.addEventListener('click', () => mostraGiorno(k));
   });
+  wrap.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = (curIdx + step + days.length) % days.length;
+    mostraGiorno(next);
+    wrap.children[next]?.focus();
+  };
 }
 
 /* ---- prenotazioni ---- */
 function conta() {
   const k = leggi('fatto:' + viaggio.id, []).length, n = viaggio.prenota.length;
   $('#b-conta').textContent = k ? `${k} su ${n} già fatte. Le spunte restano salvate su questo dispositivo.` : 'In ordine di scadenza. Le spunte restano salvate su questo dispositivo.';
+  const fill = $('#b-prog-fill');
+  if (fill) fill.style.width = `${n ? (k / n * 100).toFixed(1) : 0}%`;
 }
 
-/* ---- evidenziazione decadi del giro attivo nel calendario ---- */
+/* ---- evidenziazione decadi del giro attivo nel calendario (marzo-maggio) ---- */
 function segnaDecadi(v) {
   const a = utc(v.da), b = utc(v.a);
-  const decade = d => (d.getUTCMonth() === 4 ? 3 : 0) + (d.getUTCDate() <= 10 ? 0 : d.getUTCDate() <= 20 ? 1 : 2);
+  const decade = d => {
+    const m = d.getUTCMonth(), g = d.getUTCDate();
+    if (m === 2) return 0;
+    return (m === 4 ? 4 : 1) + (g <= 10 ? 0 : g <= 20 ? 1 : 2);
+  };
   const d0 = decade(a), d1 = decade(b);
-  document.querySelectorAll('#clima-testa div').forEach(el => {
+  document.querySelectorAll('#clima-testa div, .clima-riga div').forEach(el => {
     const k = +el.dataset.col;
-    el.classList.toggle('col-attiva', k >= d0 && k <= d1);
+    const on = k >= d0 && k <= d1;
+    el.classList.toggle('col-attiva', on);
+    el.classList.toggle('col-spenta', !on);
   });
 }
 
@@ -268,16 +323,17 @@ function mostra(v, muovi) {
   const HERO_FOTO = { patagonia: 'fitzroy', laghi: 'bariloche', deserto: 'salar', peru: 'machu', ande: 'colorada' };
   const firstFoto = HERO_FOTO[v.id] || v.tappe.find(t => t.foto)?.foto || 'fitzroy';
   const eco = $('#hero-eco-img');
-  if (eco && FOTO[firstFoto]) {
+  if (eco && FOTO[firstFoto] && eco.getAttribute('src') !== FOTO[firstFoto].f) {
     eco.style.opacity = '0.02';
+    eco.onload = () => { eco.style.opacity = '0.26'; };
     eco.src = FOTO[firstFoto].f;
-    eco.onload = () => { eco.style.opacity = '0.22'; };
+    if (eco.complete) eco.style.opacity = '0.26';
   }
 
   $('#p-nome').textContent = v.nome; $('#p-perche').textContent = v.perche; $('#p-contro').textContent = v.contro;
   const G = v.tappe.flatMap(t => t.giorni);
   $('#p-dati').innerHTML = [
-    ['Date', `${utc(v.da).getUTCDate()}–${utc(v.a).getUTCDate()} ${f(utc(v.a), { month: 'long' })}`],
+    ['Date', periodoBreve(v, 'long')],
     ['Durata', durata(v) + ' giorni'],
     ['Ferie', v.ferie + ' giorni'],
     ['Oltre 15 km a piedi', G.filter(g => g.cam && !/bici/.test(g.cam) && +g.cam.match(/\d+/)[0] > 15).length + ' giorni'],
@@ -306,14 +362,18 @@ function mostra(v, muovi) {
     const F2 = FOTO[t.foto2];
     const f1Idx = F ? tripGallery.push(F) - 1 : -1;
     const f2Idx = F2 ? tripGallery.push(F2) - 1 : -1;
+    const maxM = Math.max(...t.giorni.map(g => g.m));
+    const nGg = t.giorni.length;
+    const capMeta = `Tappa ${String(k + 1).padStart(2, '0')} · ${nGg} ${nGg === 1 ? 'giorno' : 'giorni'}${maxM > 0 ? ' · max ' + metri(maxM) : ''}`;
     return `<section class="tappa${F ? '' : ' senza'}" id="tappa-${k}" style="padding:0">
-      ${F ? `<figure data-lb="${f1Idx}"><img src="${F.f}" alt="${esc(F.alt)}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" style="object-position:${F.p || '50% 50%'}"><h2>${esc(t.titolo)}</h2></figure>` : `<h2>${esc(t.titolo)}</h2>`}
+      ${F ? `<figure data-lb="${f1Idx}"><img src="${F.f}" alt="${esc(F.alt)}" ${k > 1 ? 'loading="lazy"' : ''} decoding="async" style="object-position:${F.p || '50% 50%'}"><div class="tappa-head"><span class="tappa-meta">${esc(capMeta)}</span><h2>${esc(t.titolo)}</h2></div><span class="tappa-zoom" aria-hidden="true">Apri foto ↗</span></figure>` : `<div class="tappa-head senza-head"><span class="tappa-meta">${esc(capMeta)}</span><h2>${esc(t.titolo)}</h2></div>`}
       <div class="gg" style="--k:${{ 5: 5, 3: 3, 6: 3 }[t.giorni.length] || 4}">
-        ${t.giorni.map(g => {
+        ${t.giorni.map((g, gi) => {
           const d = new Date(T0 + i++ * GIORNO);
           const S = g.cam && sole(t.luogo, d);
-          return `<article class="g">
-            <time datetime="${d.toISOString().slice(0, 10)}"><b>${d.getUTCDate()}</b>${f(d, { weekday: 'long' })}</time>
+          const showMonth = gi === 0 || d.getUTCDate() === 1;
+          return `<article class="g${g.cam ? ' has-cam' : ''}">
+            <time datetime="${d.toISOString().slice(0, 10)}"><b>${d.getUTCDate()}</b><span>${f(d, { weekday: 'long' })}${showMonth ? ` <em>${f(d, { month: 'short' })}</em>` : ''}</span></time>
             <h3>${esc(g.t)}</h3>
             <p>${esc(g.x)}</p>
             ${g.cam ? `<ul><li class="cam">${esc(g.cam)}</li></ul>
@@ -324,7 +384,7 @@ function mostra(v, muovi) {
           </article>`;
         }).join('')}
       </div>
-      ${F2 ? `<figure class="seconda" data-lb="${f2Idx}"><img src="${F2.f}" alt="${esc(F2.alt)}" loading="lazy" decoding="async"><figcaption>${esc(F2.alt)}</figcaption></figure>` : ''}
+      ${F2 ? `<figure class="seconda" data-lb="${f2Idx}"><img src="${F2.f}" alt="${esc(F2.alt)}" loading="lazy" decoding="async"><figcaption>${esc(F2.alt)}</figcaption><span class="tappa-zoom" aria-hidden="true">Apri foto ↗</span></figure>` : ''}
     </section>`;
   }).join('');
 
@@ -337,8 +397,8 @@ function mostra(v, muovi) {
   $('#q-nota').innerHTML = 'La colonna colorata è dove si dorme, il punto è dove si arriva in giornata.' + (alta ? ' Le linee guida della Wilderness Medical Society consigliano, sopra i 3.000 metri, di non aumentare la quota della notte di più di 500 metri al giorno, con un giorno di riposo ogni tre o quattro. Se si va più in fretta, la prevenzione con acetazolamide è 125 mg ogni 12 ore, dalla sera prima di salire, da valutare persona per persona. <a href="https://doi.org/10.1016/j.wem.2023.05.013" target="_blank" rel="noopener">Luks e coll., 2024</a>' : '');
 
   const fatto = leggi('fatto:' + v.id, []);
-  $('#b-lista').innerHTML = v.prenota.map(([q, c, n, u], j) => `<li><label><input type="checkbox" id="fatto-${v.id}-${j}" data-i="${j}" ${fatto.includes(j) ? 'checked' : ''}><span>${esc(q)}</span><b>${esc(c)}</b><span>${esc(n)}${u ? ` <a href="${u}" target="_blank" rel="noopener">Apri il sito</a>` : ''}</span></label></li>`).join('');
-  $('#b-sapere').innerHTML = v.sapere.map(([t, x, n, u]) => `<div><h4>${esc(t)}</h4><p>${esc(x)}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>` : ''}</div>`).join('');
+  $('#b-lista').innerHTML = v.prenota.map(([q, c, n, u], j) => `<li><label><input type="checkbox" id="fatto-${v.id}-${j}" data-i="${j}" ${fatto.includes(j) ? 'checked' : ''}><span>${esc(q)}</span><b>${esc(c)}</b><span>${esc(n)}${u ? ` <a href="${u}" target="_blank" rel="noopener">Apri il sito ↗</a>` : ''}</span></label></li>`).join('');
+  $('#b-sapere').innerHTML = v.sapere.map(([t, x, n, u]) => `<article class="sap-card"><h4>${esc(t)}</h4><p>${esc(x)}</p>${u ? `<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>` : ''}</article>`).join('');
   const ex = leggi('extra:' + v.id, []);
   $('#c-extra').innerHTML = v.extra.map((x, j) => `<label><input type="checkbox" id="extra-${v.id}-${j}" data-i="${j}" ${ex.includes(j) ? 'checked' : ''}><span>${esc(x.n)}</span><span>+${x.c} €</span></label>`).join('');
 
@@ -463,9 +523,11 @@ mostra(viaggio);
 requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.style.transition = ''; }));
 
 /* ---- mappa 3D & controlli ---- */
-$('#m-zoom-in').addEventListener('click', () => mappa?.zoom(.78));
-$('#m-zoom-out').addEventListener('click', () => mappa?.zoom(1.28));
-$('#m-reset').addEventListener('click', () => mappa?.reset());
+const nascondiHint = () => $('#map-hint')?.classList.add('is-gone');
+$('#mappa').addEventListener('pointerdown', nascondiHint, { once: true });
+$('#m-zoom-in').addEventListener('click', () => { nascondiHint(); mappa?.zoom(.78); });
+$('#m-zoom-out').addEventListener('click', () => { nascondiHint(); mappa?.zoom(1.28); });
+$('#m-reset').addEventListener('click', () => { nascondiHint(); mappa?.reset(); });
 
 {
   const box = $('#mappa'), s = document.createElement('script');
