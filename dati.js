@@ -62,7 +62,7 @@ const VIAGGI = [
   rotta: [['ba','calafate','volo'],['calafate','chalten','terra'],['chalten','calafate','terra'],['calafate','natales','terra'],['natales','paine','terra'],['natales','scl','volo']],
   tappe: [
     { luogo: 'ba', titolo: 'Buenos Aires', foto: 'telmo', giorni: [
-      { t: 'Volo da Roma', x: 'Il diretto parte il sabato sera e arriva all’alba. Da Milano serve una coincidenza.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa', x: 'Partenza il sabato pomeriggio/sera da Milano Malpensa con uno scalo (Madrid, Roma, Parigi o San Paolo) e arrivo all’alba.', n: 0, m: 0 },
       { t: 'San Telmo di domenica', x: 'È domenica di Pasqua e c’è la fiera di strada a San Telmo. Passeggiata tranquilla e a letto presto.', n: 25, m: 25 } ] },
     { luogo: 'calafate', titolo: 'Perito Moreno', foto: 'moreno', giorni: [
       { t: 'Volo a El Calafate', x: 'Dall’aeroporto cittadino, tre ore abbondanti. Nel pomeriggio a piedi alla laguna Nimez, tra i fenicotteri.', n: 200, m: 200 },
@@ -80,14 +80,14 @@ const VIAGGI = [
       { t: 'Valle del Francés', x: 'Catamarano sul lago Pehoé e a piedi fino al mirador Francés, sotto il ghiacciaio. Da incastrare fra le due corse.', cam: 'circa 19 km, 7 ore', n: 10, m: 450 },
       { t: 'Giorno di riserva', x: 'Per la giornata di vento peggiore. In alternativa il mirador Cóndor o la grotta del Milodonte.', n: 10, m: 250 } ] },
     { luogo: 'scl', titolo: 'Rientro', giorni: [
-      { t: 'Puerto Natales o Punta Arenas, Santiago, Europa', x: 'Il 10 aprile l’aeroporto di Puerto Natales ha già concluso le chiusure di marzo; in alternativa tre ore di bus fino a Punta Arenas. Da Santiago si vola di sera.', n: 0, m: 0 },
+      { t: 'Puerto Natales o Punta Arenas, Santiago, Malpensa', x: 'Il 10 aprile l’aeroporto di Puerto Natales ha già concluso le chiusure di marzo; in alternativa tre ore di bus fino a Punta Arenas. Da Santiago si vola di sera verso Malpensa con uno scalo.', n: 0, m: 0 },
       { t: 'A casa', x: 'Arrivo la domenica, tre giorni pieni prima degli impegni del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'Qui la quota non è un problema: si dorme sempre sotto i 500 metri e il punto più alto è il Pliegue Tumbado, 1.280.',
   costi: { volo: 1150, interni: 330, dormire: 700, mangiare: 480, ingressi: 280, auto: 160 },
   extra: [ { n: 'Minitrekking sul Perito Moreno', c: 290 }, { n: 'Tre notti nei rifugi del Paine al posto di Puerto Natales', c: 420 } ],
   prenota: [
-    ['Adesso', 'Volo Roma-Buenos Aires e ritorno da Santiago', 'Un solo biglietto multitratta (27 mar – 11 apr): si evita di tornare indietro fino a Buenos Aires.'],
+    ['Adesso', 'Volo Malpensa–Buenos Aires e ritorno da Santiago', 'Un solo biglietto multitratta (27 mar – 11 apr) con uno scalo (es. Iberia via Madrid o LATAM via San Paolo): si evita di tornare indietro fino a Buenos Aires.'],
     ['Entro fine gennaio', 'El Chaltén, cinque notti (31 mar – 4 apr)', 'Cade a cavallo del ponte argentino del 2 aprile: gli alloggi con la cucina finiscono per primi.'],
     ['Entro fine gennaio', 'Auto a Puerto Natales, quattro giorni', 'Poche auto disponibili a inizio aprile.'],
     ['Febbraio', 'Voli Buenos Aires-El Calafate e rientro su Santiago', 'Il 10 aprile Puerto Natales è di nuovo operativo dopo le chiusure parziali fino al 31 marzo: confrontarlo con Punta Arenas.'],
@@ -113,7 +113,7 @@ const VIAGGI = [
   rotta: [['ba','calafate','volo'],['calafate','chalten','terra'],['chalten','calafate','terra'],['calafate','natales','terra'],['natales','paine','terra'],['calafate','ba','volo'],['ba','bariloche','volo']],
   tappe: [
     { luogo: 'ba', titolo: 'Buenos Aires', foto: 'telmo', giorni: [
-      { t: 'Volo da Roma', x: 'Si parte il martedì sera, prima della settimana di Pasqua.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa', x: 'Partenza martedì pomeriggio/sera da Milano Malpensa con uno scalo, prima della settimana di Pasqua.', n: 0, m: 0 },
       { t: 'Buenos Aires', x: 'Palermo, San Telmo e una parrilla. Vigilia del lungo weekend argentino di Semana Santa.', n: 25, m: 25 } ] },
     { luogo: 'calafate', titolo: 'Perito Moreno', foto: 'moreno', giorni: [
       { t: 'Volo a El Calafate', x: 'Tre ore abbondanti. Laguna Nimez al tramonto.', n: 200, m: 200 },
@@ -136,14 +136,14 @@ const VIAGGI = [
       { t: 'Strada dei Sette Laghi', x: 'In auto fino a San Martín de los Andes e ritorno.', n: 770, m: 1000 },
       { t: 'Circuito Chico', x: 'Mattina al Cerro Campanario, pomeriggio a piedi nel bosco del Llao Llao.', cam: '8 km, facile', n: 770, m: 1050 } ] },
     { luogo: 'ba', titolo: 'Rientro', giorni: [
-      { t: 'Bariloche, Buenos Aires, Roma', x: 'Volo del mattino, almeno cinque ore di margine a Buenos Aires se cambia l’aeroporto.', n: 0, m: 0 },
+      { t: 'Bariloche, Buenos Aires, Malpensa', x: 'Volo del mattino, almeno cinque ore di margine a Buenos Aires se cambia l’aeroporto prima del rientro via scalo su Malpensa.', n: 0, m: 0 },
       { t: 'A casa', x: 'Arrivo la domenica, tre giorni pieni prima del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'Nessun problema di quota: si dorme al massimo a 770 metri e il Refugio Frey è a 1.700.',
   costi: { volo: 1100, interni: 510, dormire: 900, mangiare: 610, ingressi: 290, auto: 240 },
   extra: [ { n: 'Minitrekking sul Perito Moreno', c: 290 }, { n: 'Una notte al Refugio Frey', c: 45 } ],
   prenota: [
-    ['Adesso', 'Volo Roma-Buenos Aires andata e ritorno', 'Entrando e uscendo da Buenos Aires basta il biglietto semplice (23 mar – 11 apr), con il diretto.'],
+    ['Adesso', 'Volo Malpensa–Buenos Aires andata e ritorno', 'Entrando e uscendo da Buenos Aires basta un A/R semplice (23 mar – 11 apr) con uno scalo via Madrid, Roma o San Paolo.'],
     ['Entro fine gennaio', 'Notti di Semana Santa (25-28 mar) a El Calafate ed El Chaltén', 'Settimana di Pasqua in Argentina: alloggi e voli interni si riempiono subito.'],
     ['Entro fine gennaio', 'El Chaltén, cinque notti (27-31 mar)', 'Gli alloggi con la cucina finiscono prima.'],
     ['Febbraio', 'Voli interni', 'Buenos Aires-El Calafate, El Calafate-Buenos Aires-Bariloche, Bariloche-Buenos Aires.'],
@@ -169,7 +169,7 @@ const VIAGGI = [
   rotta: [['scl','sanpedro','volo'],['sanpedro','uyuni','terra'],['uyuni','sanpedro','terra'],['sanpedro','scl','volo'],['scl','ba','volo'],['ba','bariloche','volo']],
   tappe: [
     { luogo: 'sanpedro', titolo: 'Atacama', foto: 'luna', foto2: 'tatio', giorni: [
-      { t: 'Volo per Santiago', x: 'Partenza di mercoledì sera, notte in aereo.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa per Santiago', x: 'Partenza mercoledì pomeriggio/sera da Milano Malpensa con uno scalo, notte in aereo.', n: 0, m: 0 },
       { t: 'San Pedro de Atacama', x: 'Volo per Calama e un’ora e mezza di strada. Sera senza alcol e a letto presto.', n: 2440, m: 2440 },
       { t: 'Valle de la Luna', x: 'In bici, con partenza nel pomeriggio e tramonto sulle dune.', cam: '30 km in bici, facile', n: 2440, m: 2550 },
       { t: 'Lagune altiplaniche', x: 'Miscanti, Miñiques e Piedras Rojas. Prima giornata sopra i 4.000 metri, dormendo in basso.', n: 2440, m: 4200 },
@@ -189,14 +189,14 @@ const VIAGGI = [
       { t: 'Villa La Angostura', x: 'Il bosco di arrayán, a piedi o in barca, poi di nuovo Bariloche.', cam: '12 km, facile', n: 770, m: 900 },
       { t: 'Giorno di riserva', x: 'Se il tempo tiene, Laguna Negra.', cam: '20 km, 850 m di salita, 7-8 ore', n: 770, m: 1650 } ] },
     { luogo: 'ba', titolo: 'Rientro', giorni: [
-      { t: 'Bariloche, Buenos Aires, Roma', x: 'Volo del mattino e diretto la sera.', n: 0, m: 0 },
+      { t: 'Bariloche, Buenos Aires, Malpensa', x: 'Volo del mattino e intercontinentale la sera verso Malpensa con uno scalo.', n: 0, m: 0 },
       { t: 'A casa', x: 'Arrivo la domenica, prima degli impegni del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'La salita al confine boliviano è il punto critico: dai 2.440 metri di San Pedro ai 4.100 della prima notte, più di tre volte il passo consigliato. Le due giornate sopra i 4.000 dormendo in basso aiutano, ma non bastano a tutti.',
   costi: { volo: 1150, interni: 480, dormire: 590, mangiare: 480, ingressi: 510, auto: 150 },
   extra: [ { n: 'Salita guidata al Cerro Toco, 5.600 m', c: 140 }, { n: 'Fuoristrada privato in Bolivia', c: 450 } ],
   prenota: [
-    ['Adesso', 'Volo multitratta (24 mar – 11 apr)', 'Andata su Santiago, ritorno da Buenos Aires.'],
+    ['Adesso', 'Volo multitratta da Malpensa (24 mar – 11 apr)', 'Andata su Santiago, ritorno da Buenos Aires (uno scalo, es. Madrid o San Paolo).'],
     ['Entro fine gennaio', 'San Pedro de Atacama (25-30 mar)', 'Cade in piena Semana Santa in Cile: gli alloggi buoni si riempiono presto.'],
     ['Febbraio', 'Fuoristrada San Pedro-Uyuni-San Pedro, 4 giorni', 'Chiedere dove si dorme la prima notte e a che quota. Meglio Villamar che la Laguna Colorada.'],
     ['Febbraio', 'Quattro voli interni', 'Santiago-Calama e ritorno, Santiago-Buenos Aires, Buenos Aires-Bariloche.'],
@@ -222,7 +222,7 @@ const VIAGGI = [
   rotta: [['scl','coyhaique','volo'],['coyhaique','queulat','terra'],['queulat','coyhaique','terra'],['coyhaique','castillo','terra'],['castillo','tranquilo','terra'],['tranquilo','chacabuco','terra'],['chacabuco','coyhaique','terra'],['coyhaique','scl','volo']],
   tappe: [
     { luogo: 'queulat', titolo: 'Queulat e Puyuhuapi', foto: 'queulat', giorni: [
-      { t: 'Volo da Roma', x: 'Partenza sabato sera, notte in aereo per Santiago.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa', x: 'Partenza sabato pomeriggio/sera da Milano Malpensa con uno scalo (es. Madrid, Parigi o San Paolo), notte in aereo per Santiago.', n: 0, m: 0 },
       { t: 'Santiago, Balmaceda e Coyhaique', x: 'Volo interno di due ore e mezza, ritiro del 4x4 e spesa per il road trip.', n: 310, m: 520 },
       { t: 'Verso Puyuhuapi', x: 'Tre ore e mezza sulla Carretera Austral nord, entrando nel bosco temperato pluviale fino al fiordo.', n: 10, m: 600 },
       { t: 'Ventisquero Colgante', x: 'Sentiero nella foresta umida fino al belvedere del ghiacciaio sospeso nel Parque Nacional Queulat.', cam: '6,6 km, 250 m di salita, 3 ore', n: 10, m: 350 } ] },
@@ -240,14 +240,14 @@ const VIAGGI = [
       { t: 'Mirador Avilés o riserva', x: 'Camminata al ponte sospeso del Río Avilés oppure giorno di recupero meteo.', cam: '12 km, 300 m di salita', n: 420, m: 780 },
       { t: 'Risalita verso Coyhaique', x: 'Giornata di guida panoramica rientrando verso nord per avvicinarsi all’aeroporto.', n: 310, m: 1100 } ] },
     { luogo: 'scl', titolo: 'Rientro', giorni: [
-      { t: 'Balmaceda, Santiago, Europa', x: 'Riconsegna auto in aeroporto, volo per Santiago e intercontinentale di sera.', n: 0, m: 520 },
+      { t: 'Balmaceda, Santiago, Malpensa', x: 'Riconsegna auto in aeroporto, volo per Santiago e intercontinentale di sera verso Malpensa.', n: 0, m: 520 },
       { t: 'A casa', x: 'Arrivo la domenica, tre giorni pieni prima degli impegni del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'Nessun problema di quota: si dorme sempre sotto i 500 metri e il punto più alto è la Laguna Cerro Castillo, 1.410.',
   costi: { volo: 1150, interni: 220, dormire: 680, mangiare: 470, ingressi: 180, auto: 460 },
   extra: [ { n: 'Trekking guidato con ramponi sul ghiacciaio Exploradores', c: 160 }, { n: 'Kayak privato alle Capillas de Mármol', c: 80 } ],
   prenota: [
-    ['Adesso', 'Volo Roma-Santiago andata e ritorno', 'Un solo biglietto semplice (27 mar – 11 apr), senza multitratta.'],
+    ['Adesso', 'Volo Malpensa–Santiago andata e ritorno', 'Un solo biglietto semplice (27 mar – 11 apr) con uno scalo, senza multitratta.'],
     ['Entro fine gennaio', '4x4 o SUV a Balmaceda, tredici giorni', 'Serve un mezzo alto con ruota di scorta vera per il ripio; le auto finiscono presto.'],
     ['Febbraio', 'Volo interno Santiago-Balmaceda A/R', 'Conviene avere largo margine di coincidenza al rientro su Santiago.'],
     ['Febbraio', 'Alloggi a Cerro Castillo e Puerto Río Tranquilo', 'Paesi minuscoli: le cabañas con stufa a legna vanno bloccate prima.'],
@@ -271,7 +271,7 @@ const VIAGGI = [
   rotta: [['ba','ushuaia','volo'],['ushuaia','calafate','volo'],['calafate','chalten','terra'],['chalten','calafate','terra'],['calafate','ba','volo']],
   tappe: [
     { luogo: 'ba', titolo: 'Buenos Aires', foto: 'telmo', giorni: [
-      { t: 'Volo da Roma', x: 'Diretto serale per Buenos Aires, notte in aereo.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa', x: 'Partenza sabato pomeriggio/sera da Milano Malpensa con uno scalo (Madrid, Roma o San Paolo), notte in aereo.', n: 0, m: 0 },
       { t: 'San Telmo di domenica', x: 'Domenica di Pasqua in città: fiera di strada a San Telmo, cena leggera e a letto presto.', n: 25, m: 25 } ] },
     { luogo: 'ushuaia', titolo: 'Terra del Fuoco', foto: 'esmeralda', foto2: 'pinguini', giorni: [
       { t: 'Volo a Ushuaia', x: 'Tre ore e mezza fino alla città più a sud del mondo. Passeggiata sul lungomare del Canale di Beagle.', n: 20, m: 20 },
@@ -289,14 +289,14 @@ const VIAGGI = [
       { t: 'Loma del Pliegue Tumbado', x: 'Il balcone su Fitz Roy e Torre insieme, solo con il cielo aperto.', cam: '17 km, 900 m di salita, 7-8 ore', n: 400, m: 1280 },
       { t: 'Giorno di riserva', x: 'Serve per il vento. Se tutto è andato bene, Chorrillo del Salto e rientro rilassato.', n: 400, m: 500 } ] },
     { luogo: 'ba', titolo: 'Rientro', giorni: [
-      { t: 'El Calafate, Buenos Aires, Roma', x: 'Bus mattutino per l’aeroporto, volo per Buenos Aires e diretto serale per Roma.', n: 0, m: 200 },
+      { t: 'El Calafate, Buenos Aires, Malpensa', x: 'Bus mattutino per l’aeroporto, volo per Buenos Aires e intercontinentale serale verso Malpensa.', n: 0, m: 200 },
       { t: 'A casa', x: 'Arrivo la domenica, tre giorni pieni prima degli impegni del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'Nessun problema di quota: si dorme sempre tra il livello del mare e 400 metri, con punto massimo a 1.280.',
   costi: { volo: 1100, interni: 380, dormire: 690, mangiare: 470, ingressi: 260, auto: 0 },
   extra: [ { n: 'Minitrekking sul Perito Moreno', c: 290 }, { n: 'Camminata a terra tra i pinguini a Isla Martillo (Piratour)', c: 210 } ],
   prenota: [
-    ['Adesso', 'Volo Roma-Buenos Aires andata e ritorno', 'Un solo biglietto semplice con il diretto (27 mar – 11 apr).'],
+    ['Adesso', 'Volo Malpensa–Buenos Aires andata e ritorno', 'Un solo biglietto semplice A/R (27 mar – 11 apr) con uno scalo.'],
     ['Entro fine gennaio', 'Escursione Isla Martillo (fine marzo)', 'A fine stagione i posti a terra con Piratour sono pochissimi; in alternativa catamarano dal porto.'],
     ['Entro fine gennaio', 'El Chaltén, cinque notti (5-9 apr)', 'Gli alloggi con cucina finiscono presto.'],
     ['Febbraio', 'Tre voli interni Aerolíneas', 'Buenos Aires-Ushuaia, diretto Ushuaia-El Calafate, El Calafate-Buenos Aires.'],
@@ -320,7 +320,7 @@ const VIAGGI = [
   rotta: [['ba','salta','volo'],['salta','humahuaca','terra'],['humahuaca','salta','terra'],['salta','cafayate','terra'],['cafayate','salta','terra'],['salta','iguazu','volo'],['iguazu','ba','volo']],
   tappe: [
     { luogo: 'ba', titolo: 'Buenos Aires', foto: 'telmo', giorni: [
-      { t: 'Volo da Roma', x: 'Diretto serale per Buenos Aires, notte in aereo.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa', x: 'Partenza sabato pomeriggio/sera da Milano Malpensa con uno scalo (Madrid, Roma o San Paolo), notte in aereo.', n: 0, m: 0 },
       { t: 'San Telmo di domenica', x: 'Domenica di Pasqua in città: fiera di San Telmo, parrilla e serata tranquilla.', n: 25, m: 25 } ] },
     { luogo: 'humahuaca', titolo: 'Quebrada de Humahuaca', foto: 'hornocal', foto2: 'purmamarca', giorni: [
       { t: 'Volo a Salta e Purmamarca', x: 'Volo mattutino, ritiro auto e due ore fino al villaggio sotto il Cerro de los Siete Colores.', n: 2320, m: 2320 },
@@ -338,14 +338,14 @@ const VIAGGI = [
       { t: 'Lato argentino', x: 'Giornata piena tra Circuito Superior, Inferior, Sendero Macuco e la passerella sulla Garganta del Diablo.', cam: '14 km, in piano', n: 180, m: 220 },
       { t: 'Lato brasiliano', x: 'Passaggio di frontiera in giornata per la vista panoramica d’insieme sui 275 salti, più Parque das Aves.', cam: '6 km, facile', n: 180, m: 220 } ] },
     { luogo: 'ba', titolo: 'Rientro', giorni: [
-      { t: 'Iguazú, Buenos Aires, Roma', x: 'Volo mattutino per Buenos Aires e diretto serale per Roma.', n: 0, m: 180 },
+      { t: 'Iguazú, Buenos Aires, Malpensa', x: 'Volo mattutino per Buenos Aires e intercontinentale serale verso Malpensa.', n: 0, m: 180 },
       { t: 'A casa', x: 'Arrivo la domenica, tre giorni pieni prima del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'Acclimatamento facilissimo: si dorme sempre sotto i 2.500 metri (Purmamarca, Tilcara, Cachi) salendo sopra i 4.000 solo per poche ore di giorno.',
   costi: { volo: 1100, interni: 340, dormire: 460, mangiare: 340, ingressi: 150, auto: 210 },
   extra: [ { n: 'Giro in gommone sotto i salti di Iguazú (Gran Aventura)', c: 75 }, { n: 'Notte in bodega di charme a Cafayate', c: 110 } ],
   prenota: [
-    ['Adesso', 'Volo Roma-Buenos Aires andata e ritorno', 'Un solo biglietto semplice con il diretto (27 mar – 11 apr).'],
+    ['Adesso', 'Volo Malpensa–Buenos Aires andata e ritorno', 'Un solo biglietto semplice A/R (27 mar – 11 apr) con uno scalo.'],
     ['Entro fine gennaio', 'Alloggi a Purmamarca e Cafayate', 'Fine marzo – 2 aprile include Semana Santa e festa nazionale in Argentina: vanno bloccati presto.'],
     ['Febbraio', 'Voli interni (incluso diretto Salta–Iguazú)', 'Il diretto Aerolíneas Salta–Iguazú opera 4–5 giorni a settimana: incastrare il giorno esatto.'],
     ['Febbraio', 'Auto a Salta, nove giorni', 'Per la Ruta 40 tra Cachi e Cafayate e la salita all’Hornocal meglio un’auto alta o SUV.'],
@@ -369,7 +369,7 @@ const VIAGGI = [
   rotta: [['scl','sanpedro','volo'],['sanpedro','uyuni','terra'],['uyuni','sanpedro','terra'],['sanpedro','scl','volo'],['scl','rapanui','volo'],['rapanui','scl','volo']],
   tappe: [
     { luogo: 'sanpedro', titolo: 'Atacama', foto: 'piedras', foto2: 'tatio', giorni: [
-      { t: 'Volo per Santiago', x: 'Partenza giovedì sera, notte in aereo.', n: 0, m: 0 },
+      { t: 'Volo da Malpensa per Santiago', x: 'Partenza giovedì pomeriggio/sera da Milano Malpensa con uno scalo, notte in aereo.', n: 0, m: 0 },
       { t: 'San Pedro de Atacama', x: 'Volo per Calama e trasferimento nel deserto. Sera tranquilla senza alcol.', n: 2440, m: 2440 },
       { t: 'Valle de la Luna', x: 'In bici nel pomeriggio fino al tramonto sulle dune e sull’Anfiteatro.', cam: '30 km in bici, facile', n: 2440, m: 2550 },
       { t: 'Lagune altiplaniche', x: 'Miscanti, Miñiques e Piedras Rojas: prima giornata sopra i 4.000 m dormendo in basso.', n: 2440, m: 4200 },
@@ -389,14 +389,14 @@ const VIAGGI = [
       { t: 'Spiaggia di Anakena', x: 'Ahu Nau Nau con i Moai sulla sabbia bianca, bagno nell’oceano a 24 °C e tramonto a Puna Pau.', cam: '7 km, facile', n: 50, m: 150 },
       { t: 'Alba a Tongariki e Terevaka', x: 'Alba dietro i 15 Moai e salita al punto più alto dell’isola, vista a 360° sul Pacifico.', cam: '12 km, 400 m di salita', n: 50, m: 507 } ] },
     { luogo: 'scl', titolo: 'Rientro', giorni: [
-      { t: 'Rapa Nui, Santiago, Europa', x: 'Volo di rientro a Santiago (attenzione alle +2 ore di fuso) e intercontinentale la sera.', n: 0, m: 550 },
+      { t: 'Rapa Nui, Santiago, Malpensa', x: 'Volo di rientro a Santiago (attenzione alle +2 ore di fuso) e intercontinentale la sera verso Malpensa.', n: 0, m: 550 },
       { t: 'A casa', x: 'Arrivo la domenica, tre giorni pieni prima del 15 aprile.', n: 0, m: 0 } ] }
   ],
   quota: 'La salita al confine boliviano resta il punto critico (2.440 → 4.100 m la prima notte). Poi si scende letteralmente a livello del mare nel Pacifico.',
   costi: { volo: 1150, interni: 820, dormire: 690, mangiare: 540, ingressi: 620, auto: 110 },
   extra: [ { n: 'Immersione o snorkeling guidato con tartarughe a Rapa Nui', c: 95 }, { n: 'Fuoristrada privato in Bolivia', c: 450 } ],
   prenota: [
-    ['Adesso', 'Volo Roma-Santiago + tratta LATAM Santiago–Rapa Nui', 'Unica compagnia sull’isola: prenotare insieme o con largo margine (25 mar – 11 apr).'],
+    ['Adesso', 'Volo Malpensa–Santiago + tratta LATAM Santiago–Rapa Nui', 'Da Malpensa conviene guardare LATAM (diretto MXP–San Paolo + coincidenza per Santiago e Rapa Nui) oppure Iberia via Madrid (25 mar – 11 apr).'],
     ['Entro fine gennaio', 'San Pedro de Atacama (26-30 mar) e Hanga Roa (5-10 apr)', 'Atacama cade in Semana Santa; a Rapa Nui l’alloggio registrato SERNATUR è obbligatorio per l’ingresso.'],
     ['Febbraio', 'Fuoristrada San Pedro–Uyuni–San Pedro, 4 giorni', 'Chiedere dove si dorme la prima notte e a che quota (meglio Villamar).'],
     ['Marzo', 'Modulo FUI e ingresso Parco Nazionale Rapa Nui', 'Obbligatorio compilare il Formulario Único de Ingreso prima dell’imbarco; nei siti principali serve guida locale.', 'https://ingresorapanui.interior.gob.cl'],
@@ -425,6 +425,6 @@ const FONTI = [
   ['Biglietti parchi nazionali cileni (Paine, Queulat, Patagonia)', 'https://www.pasesparques.cl'],
   ['Chiusure dell’aeroporto di Puerto Natales', 'https://chile.travel/blog/aerodromo-de-natales-tendra-cierres-parciales-entre-enero-y-marzo-de-2027/'],
   ['Requisiti di ingresso per Rapa Nui (FUI)', 'https://ingresorapanui.interior.gob.cl'],
-  ['Voli Roma-Buenos Aires, da 1.057 euro', 'https://www.ita-airways.com/lhg/it/it/o-d/cy-cy/roma-buenos-aires'],
+  ['Voli Milano Malpensa–Sudamerica (1 scalo: LATAM via San Paolo, Iberia via Madrid, ITA via Roma)', 'https://www.latamairlines.com/it/it'],
   ['Altitudini della mappa: Terrain Tiles (Mapzen, AWS Open Data)', 'https://registry.opendata.aws/terrain-tiles/']
 ];
