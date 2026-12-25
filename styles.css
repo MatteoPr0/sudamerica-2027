@@ -336,7 +336,7 @@ section[id],#giorni{scroll-margin-top:68px}
 .barretta span:last-child{font-weight:400;font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
 .barretta[aria-pressed=true]{top:3px;bottom:3px;box-shadow:0 0 0 2.5px #fff,0 0 0 5.5px var(--nero),0 8px 22px rgba(0,0,0,.2)}
 
-.fondo{position:absolute;left:var(--n);right:0;top:64px;height:290px;pointer-events:none}
+.fondo{position:absolute;left:var(--n);right:0;top:64px;height:calc(var(--giri,3)*58px);pointer-events:none}
 .fondo i{position:absolute;top:0;bottom:0;background:#1710140a}
 .fondo .mese-sep{position:absolute;top:-26px;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#17101432 14%,#17101424 100%)}
 .fondo b.festivo{position:absolute;top:0;bottom:0;background:rgba(218,148,18,.22);border-left:1px solid rgba(176,112,0,.4);border-right:1px solid rgba(176,112,0,.4)}

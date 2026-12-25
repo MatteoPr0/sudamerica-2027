@@ -9,19 +9,13 @@ const LUOGHI = {
   paine:    { nome: 'Torres del Paine', lat: -50.98, lon: -72.95 },
   bariloche:{ nome: 'Bariloche', lat: -41.13, lon: -71.31 },
   sanpedro: { nome: 'San Pedro de Atacama', lat: -22.91, lon: -68.20 },
-  uyuni:    { nome: 'Salar de Uyuni', lat: -20.20, lon: -67.50 },
-  lapaz:    { nome: 'La Paz', lat: -16.50, lon: -68.15 },
-  cusco:    { nome: 'Cusco', lat: -13.52, lon: -71.97 },
-  machu:    { nome: 'Machu Picchu', lat: -13.16, lon: -72.54 },
-  huaraz:   { nome: 'Huaraz', lat: -9.53, lon: -77.53 },
-  lima:     { nome: 'Lima', lat: -12.05, lon: -77.04 }
+  uyuni:    { nome: 'Salar de Uyuni', lat: -20.20, lon: -67.50 }
 };
 
 const IMPEGNI = [
   { da: '2027-04-15', a: '2027-04-15', nome: '15, 17–18 apr', etichettaDa: '2027-04-15', etichettaA: '2027-04-18' },
   { da: '2027-04-17', a: '2027-04-18', nome: '' },
-  { da: '2027-04-24', a: '2027-04-26', nome: 'Congresso Milano' },
-  { da: '2027-05-07', a: '2027-05-08', nome: 'Congresso Siena' }
+  { da: '2027-04-24', a: '2027-04-26', nome: 'Congresso Milano' }
 ];
 
 const FESTIVI = [
@@ -30,14 +24,12 @@ const FESTIVI = [
 
 /* Medie 2015-2025, decade per decade: [massima, minima, % di giorni con almeno 1 mm di pioggia o neve] */
 const CLIMA = {
-  colonne: ['21-31 mar', '1-10 apr', '11-20 apr', '21-30 apr', '1-10 mag', '11-20 mag', '21-31 mag'],
+  colonne: ['21-31 mar', '1-10 apr', '11-20 apr', '21-30 apr'],
   righe: [
-    { nome: 'El Chaltén', quota: '400 m', v: [[13,5,45],[10,3,54],[11,3,53],[8,2,55],[8,1,41],[7,0,52],[5,-1,50]], luce: ['11,8','11,2','10,6','10,0','9,4','8,8','8,3'] },
-    { nome: 'Bariloche', quota: '770 m', v: [[18,8,17],[16,7,30],[14,7,34],[12,5,36],[11,5,41],[10,4,44],[8,2,46]], luce: ['11,9','11,3','10,9','10,5','10,1','9,7','9,4'] },
-    { nome: 'San Pedro de Atacama', quota: '2.440 m', v: [[26,10,7],[25,10,1],[24,8,3],[23,7,1],[22,6,0],[21,5,1],[20,4,6]], luce: ['12,0','11,7','11,6','11,4','11,2','11,0','10,8'] },
-    { nome: 'Salar de Uyuni', quota: '3.670 m', v: [[17,2,17],[17,2,5],[16,0,4],[16,0,2],[15,-1,0],[13,-3,0],[12,-3,0]], luce: ['12,0','11,8','11,6','11,4','11,3','11,1','11,0'] },
-    { nome: 'Cusco', quota: '3.380 m', v: [[16,8,82],[16,7,80],[16,7,61],[17,6,48],[16,6,45],[17,6,32],[17,5,20]], luce: ['12,0','11,9','11,8','11,7','11,6','11,5','11,4'] },
-    { nome: 'Huaraz', quota: '3.050 m', v: [[19,9,86],[19,9,95],[20,8,74],[20,9,76],[20,8,64],[19,8,49],[20,8,32]], luce: ['12,1','12,0','11,9','11,8','11,7','11,7','11,6'] }
+    { nome: 'El Chaltén', quota: '400 m', v: [[13,5,45],[10,3,54],[11,3,53],[8,2,55]], luce: ['11,8','11,2','10,6','10,0'] },
+    { nome: 'Bariloche', quota: '770 m', v: [[18,8,17],[16,7,30],[14,7,34],[12,5,36]], luce: ['11,9','11,3','10,9','10,5'] },
+    { nome: 'San Pedro de Atacama', quota: '2.440 m', v: [[26,10,7],[25,10,1],[24,8,3],[23,7,1]], luce: ['12,0','11,7','11,6','11,4'] },
+    { nome: 'Salar de Uyuni', quota: '3.670 m', v: [[17,2,17],[17,2,5],[16,0,4],[16,0,2]], luce: ['12,0','11,8','11,6','11,4'] }
   ]
 };
 
@@ -201,108 +193,6 @@ const VIAGGI = [
     ['Lo specchio del salar', 'Serve un velo d’acqua, che di solito resta fino a fine marzo o inizio aprile. Con troppa acqua l’Isla Incahuasi non si raggiunge.'],
     ['Il volo per Bariloche', 'Il diretto da Santiago risulta solo per l’estate australe.', 'Promociones Aéreas', 'https://promociones-aereas.com.ar/noticias/sky-airline-retomo-los-vuelos-entre-santiago-y-bariloche-horarios-frecuencias-y-hasta-cuando-operara-la-ruta']
   ]
-},
-/* ------------------------------------------------------------------ 4 */
-{
-  id: 'peru', nome: 'Perù d’alta quota', breve: 'Perù',
-  colore: '#0B6655', testo: '#fff', scuro: '#0B6655',
-  da: '2027-05-09', a: '2027-05-23', ferie: 10,
-  luoghi: 'Valle Sacra, Salkantay, Machu Picchu, Huaraz',
-  perche: 'Il trekking più bello e quello che costa meno. A metà maggio la stagione delle piogge è finita e la folla di luglio non è ancora arrivata.',
-  contro: 'Programma stretto, senza un giorno di riserva, e dal quinto giorno si sta quasi sempre sopra i 3.000 metri.',
-  camera: { lat: -13.6, lon: -72.6, d: 21 },
-  rotta: [['lima','cusco','volo'],['cusco','machu','terra'],['machu','cusco','terra'],['cusco','lima','volo'],['lima','huaraz','volo'],['huaraz','lima','volo']],
-  tappe: [
-    { luogo: 'cusco', titolo: 'Valle Sacra', foto: 'sacra', giorni: [
-      { t: 'Volo per Lima', x: 'Si parte la domenica, il giorno dopo Siena, con uno scalo in Europa. Si arriva in serata.', n: 150, m: 150 },
-      { t: 'Cusco e subito giù', x: 'Dall’aeroporto direttamente a Ollantaytambo: 600 metri più in basso di Cusco, si dorme meglio.', n: 2800, m: 3400 },
-      { t: 'Moray, Maras, Ollantaytambo', x: 'I terrazzamenti rotondi, le saline e la fortezza.', cam: '7 km, in discesa', n: 2800, m: 3500 },
-      { t: 'Pisac e Cusco', x: 'Rovine la mattina, Cusco nel pomeriggio.', n: 3400, m: 3400 },
-      { t: 'Cusco', x: 'Sacsayhuamán e San Blas. Controllo dell’attrezzatura con l’agenzia.', cam: '5 km', n: 3400, m: 3700 } ] },
-    { luogo: 'machu', titolo: 'Salkantay', foto: 'salkantay', foto2: 'machu', giorni: [
-      { t: 'Laguna Humantay', x: 'Trasferimento a Soraypampa e salita alla laguna.', cam: '4 km, 350 m di salita', n: 3900, m: 4250 },
-      { t: 'Il passo', x: 'La giornata dura: 4.630 metri davanti al Salkantay, poi giù fino al bosco umido.', cam: '21 km, 750 m di salita, 8-9 ore', n: 2900, m: 4630 },
-      { t: 'La selva', x: 'Orchidee, piantagioni di caffè e granadiglia.', cam: '16 km, in discesa', n: 2050, m: 2900 },
-      { t: 'Llactapata', x: 'Il colle da cui si vede Machu Picchu di fronte, poi Aguas Calientes lungo i binari.', cam: '18 km, 700 m di salita', n: 2050, m: 2750 },
-      { t: 'Machu Picchu', x: 'Ingresso presto. Treno e bus per Cusco nel pomeriggio.', cam: '4 km', n: 3400, m: 2430 } ] },
-    { luogo: 'huaraz', titolo: 'Cordillera Blanca', foto: 'paron', foto2: 'l69', giorni: [
-      { t: 'Cusco, Lima, Huaraz', x: 'Due voli. Se la coincidenza salta c’è il bus notturno, otto ore.', n: 3050, m: 3400 },
-      { t: 'Laguna Parón', x: 'La laguna più grande della cordillera, con il Garcilaso in fondo.', cam: '6 km, facile', n: 3050, m: 4200 },
-      { t: 'Laguna 69', x: 'La salita classica. Partenza alle cinque.', cam: '14 km, 750 m di salita, 6-7 ore', n: 3050, m: 4600 },
-      { t: 'Huaraz, Lima, Europa', x: 'Volo o bus la mattina, intercontinentale la sera.', n: 0, m: 3050 },
-      { t: 'A casa', x: 'Arrivo la domenica.', n: 0, m: 0 } ] }
-  ],
-  quota: 'La prima notte in valle serve a questo: da Lima si sale a 2.800 e non ai 3.400 di Cusco. Il passo di 4.630 metri arriva al settimo giorno.',
-  costi: { volo: 950, interni: 320, dormire: 250, mangiare: 230, ingressi: 820, auto: 0 },
-  extra: [ { n: 'Rifugi con cupole di vetro sul Salkantay', c: 180 }, { n: 'Tre giorni in più a Huaraz', c: 190 } ],
-  prenota: [
-    ['Adesso', 'Machu Picchu', 'Dal 15 dicembre si compra fino a un anno prima. Per la visita classica serve il circuito 2.', 'https://tuboleto.cultura.pe'],
-    ['Adesso', 'Volo per Lima', 'Dall’Italia non ci sono diretti: si passa da Madrid o Parigi.'],
-    ['Febbraio', 'Salkantay, cinque giorni', 'Chiedere se l’ingresso a Machu Picchu e il treno sono compresi, prima di comprarli a parte.'],
-    ['Febbraio', 'Voli per Cusco e per Huaraz', 'Con un solo biglietto Cusco-Lima-Huaraz, se la compagnia lo vende.'],
-    ['Aprile', 'Laguna 69', 'Si entra solo con un’agenzia autorizzata.', 'https://gestion.pe/peru/parque-nacional-huascaran-dos-atractivos-solo-podran-ser-visitados-con-agencias-autorizadas-noticia/'],
-    ['Aprile', 'Polizza che copra l’alta quota', 'Fino a 5.000 metri, con soccorso e rientro sanitario.']
-  ],
-  sapere: [
-    ['Machu Picchu nel 2027', 'Il biglietto per gli stranieri passa da 152 a 163 soles, circa 44 euro.', 'El Universo', 'https://eluniverso.com/larevista/turismo/machu-picchu-tendra-nuevas-tarifas-de-ingreso-en-2027-nota/'],
-    ['I treni si fermano', 'Le proteste bloccano ogni tanto la ferrovia di Machu Picchu. La giornata a Huaraz più sacrificabile è la Laguna Parón.', 'Foreign Office', 'https://www.gov.uk/foreign-travel-advice/peru/regional-risks'],
-    ['La pioggia non è zero', 'Sul Salkantay a metà maggio il modello dà ancora un po’ di pioggia quattro giorni su dieci. Spostando tutto di dieci giorni si scende a tre.']
-  ]
-},
-/* ------------------------------------------------------------------ 5 */
-{
-  id: 'ande', nome: 'Dall’Atacama a Cusco', breve: 'Atacama-Cusco',
-  colore: '#F0B323', testo: '#2A1C00', scuro: '#8A5B00',
-  da: '2027-05-09', a: '2027-05-28', ferie: 15,
-  luoghi: 'Atacama, Uyuni, Valle Sacra, Machu Picchu',
-  perche: 'La traversata: tre Paesi via terra e in quota, con l’acclimatamento fatto per gradi. Si chiude a Cusco il 27 maggio, il giorno del Corpus Domini, con le statue dei santi portate in piazza.',
-  contro: 'Quindici giorni di ferie e un passaggio obbligato in Bolivia, che nel 2026 è stata bloccata più volte.',
-  camera: { lat: -19.6, lon: -69.6, d: 26 },
-  rotta: [['scl','sanpedro','volo'],['sanpedro','uyuni','terra'],['uyuni','lapaz','volo'],['lapaz','cusco','volo'],['cusco','machu','terra'],['machu','cusco','terra'],['cusco','lima','volo']],
-  tappe: [
-    { luogo: 'sanpedro', titolo: 'Atacama', foto: 'piedras', giorni: [
-      { t: 'Volo per Santiago', x: 'Partenza la domenica, notte in aereo.', n: 0, m: 0 },
-      { t: 'San Pedro de Atacama', x: 'Volo per Calama e strada nel deserto.', n: 2440, m: 2440 },
-      { t: 'Valle de la Luna', x: 'In bici, tramonto sulle dune.', cam: '30 km in bici, facile', n: 2440, m: 2550 },
-      { t: 'Lagune altiplaniche', x: 'Miscanti, Miñiques e Piedras Rojas.', n: 2440, m: 4200 },
-      { t: 'Geyser del Tatio', x: 'All’alba, con dieci gradi sotto zero possibili.', n: 2440, m: 4320 },
-      { t: 'Riposo e stelle', x: 'La luna è al primo quarto e tramonta dopo mezzanotte: telescopio tardi.', n: 2440, m: 2440 } ] },
-    { luogo: 'uyuni', titolo: 'Salar de Uyuni', foto: 'colorada', foto2: 'cactus', giorni: [
-      { t: 'Verso la Laguna Colorada', x: 'Laguna Verde, deserto di Dalí, Sol de Mañana.', n: 4100, m: 4850 },
-      { t: 'Le valli di roccia', x: 'Lagune con i fenicotteri. Notte in un albergo di sale.', n: 3680, m: 4550 },
-      { t: 'Alba sul salar', x: 'A maggio è asciutto e bianco. Isla Incahuasi, poi notte a Uyuni.', n: 3670, m: 3750 } ] },
-    { luogo: 'cusco', titolo: 'Valle Sacra', foto: 'maras', giorni: [
-      { t: 'Uyuni, La Paz, Cusco', x: 'Due voli e poi giù in valle a dormire.', n: 2800, m: 4060 },
-      { t: 'Moray, Maras, Ollantaytambo', x: 'Terrazzamenti, saline e fortezza.', cam: '7 km, in discesa', n: 2800, m: 3500 },
-      { t: 'Pisac e Cusco', x: 'Rovine la mattina, Cusco nel pomeriggio.', n: 3400, m: 3400 } ] },
-    { luogo: 'machu', titolo: 'Salkantay e Machu Picchu', foto: 'machu', foto2: 'humantay', giorni: [
-      { t: 'Laguna Humantay', x: 'Soraypampa e salita alla laguna. Ormai si è acclimatati.', cam: '4 km, 350 m di salita', n: 3900, m: 4250 },
-      { t: 'Il passo', x: '4.630 metri, poi giù nel bosco umido.', cam: '21 km, 750 m di salita, 8-9 ore', n: 2900, m: 4630 },
-      { t: 'La selva', x: 'Caffè, orchidee e terme a Santa Teresa.', cam: '16 km, in discesa', n: 2050, m: 2900 },
-      { t: 'Llactapata', x: 'Vista su Machu Picchu dal colle di fronte.', cam: '18 km, 700 m di salita', n: 2050, m: 2750 },
-      { t: 'Machu Picchu', x: 'Ingresso presto, treno nel pomeriggio.', cam: '4 km', n: 3400, m: 2430 } ] },
-    { luogo: 'lima', titolo: 'Corpus Domini a Cusco', foto: 'corpus', giorni: [
-      { t: 'Giorno di riserva', x: 'Vigilia della festa: le statue dei santi arrivano in città dalle parrocchie.', n: 3400, m: 3700 },
-      { t: 'La processione, poi il volo', x: 'Mattina in Plaza de Armas. Volo per Lima nel pomeriggio e intercontinentale la sera.', n: 0, m: 3400 },
-      { t: 'A casa', x: 'Arrivo il venerdì.', n: 0, m: 0 } ] }
-  ],
-  quota: 'La salita al confine boliviano è il punto critico: dai 2.440 metri di San Pedro ai 4.100 della prima notte. Superata quella, il Salkantay si affronta già acclimatati.',
-  costi: { volo: 1100, interni: 540, dormire: 390, mangiare: 340, ingressi: 1230, auto: 0 },
-  extra: [ { n: 'Salita guidata al Cerro Toco, 5.600 m', c: 140 }, { n: 'Rifugi con cupole di vetro sul Salkantay', c: 180 } ],
-  prenota: [
-    ['Adesso', 'Machu Picchu per il 25 maggio', 'Dal 15 dicembre si compra fino a un anno prima. Serve il circuito 2.', 'https://tuboleto.cultura.pe'],
-    ['Adesso', 'Volo multitratta', 'Andata su Santiago, ritorno da Lima.'],
-    ['Entro fine gennaio', 'Cusco dal 25 al 27 maggio', 'Per il Corpus Domini gli alberghi in centro si riempiono.'],
-    ['Febbraio', 'Salkantay e fuoristrada per Uyuni', 'Chiedere la quota della prima notte in Bolivia.'],
-    ['Febbraio', 'Voli Uyuni-La Paz e La Paz-Cusco', 'Sul secondo c’è una sola compagnia con il diretto.'],
-    ['Marzo', 'Polizza e vaccinazioni', 'Leggere la scheda Bolivia sulla febbre gialla.', 'https://www.viaggiaresicuri.it'],
-    ['Una settimana prima', 'Situazione in Bolivia', 'Con le strade chiuse si salta Uyuni e si vola Calama-Santiago-Lima-Cusco.', 'https://www.viaggiaresicuri.it']
-  ],
-  sapere: [
-    ['Bolivia instabile', 'Nel maggio 2026, proprio in questo periodo, c’erano 59 blocchi stradali nel Paese. Conviene comprare tariffe modificabili per La Paz.', 'ANSA', 'https://www.ansa.it/sito/notizie/mondo/americalatina/2026/05/25/bolivia-59-blocchi-stradali-dopo-il-fallimento-dello-sgombero_e700c091-ecb1-48ea-bdee-11a41596f2f4.html'],
-    ['Il Corpus Domini', 'La data viene dalla Pasqua: 60 giorni dopo il 28 marzo, giovedì 27 maggio. Il programma ufficiale del 2027 non è ancora uscito.'],
-    ['Freddo di notte', 'Sull’altopiano a metà maggio si dorme con 3 gradi sotto zero in media, e i rifugi non sono riscaldati. Sacco a pelo pesante.']
-  ]
 }
 ];
 
@@ -320,7 +210,6 @@ const FONTI = [
   ['Prezzi del minitrekking 2026/27', 'https://www.iprofesional.com/actualidad/471006-perito-moreno-cuanto-cuestan-el-minitrekking-y-el-big-ice-en-2027'],
   ['Biglietti di Torres del Paine', 'https://www.pasesparques.cl'],
   ['Chiusure dell’aeroporto di Puerto Natales', 'https://chile.travel/blog/aerodromo-de-natales-tendra-cierres-parciales-entre-enero-y-marzo-de-2027/'],
-  ['Vendita dei biglietti per Machu Picchu', 'https://www.pauta.cl/actualidad/2026/12/05/machu-picchu-modifica-su-sistema-de-venta-de-entradas-conoce-las-nuevas-condiciones-de-acceso-para-2027.html'],
   ['Voli Roma-Buenos Aires, da 1.057 euro', 'https://www.ita-airways.com/lhg/it/it/o-d/cy-cy/roma-buenos-aires'],
   ['Altitudini della mappa: Terrain Tiles (Mapzen, AWS Open Data)', 'https://registry.opendata.aws/terrain-tiles/']
 ];

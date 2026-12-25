@@ -105,11 +105,11 @@ $('#barra-select').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.
 $('#cmp-a').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.nome)}</option>`).join('');
 $('#cmp-b').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.nome)}</option>`).join('');
 
-/* ---- calendario (20 marzo – 31 maggio 2027) ---- */
+/* ---- calendario (20 marzo – 30 aprile 2027) ---- */
 {
-  const T0 = utc('2027-03-20'), N = 73, pos = s => (utc(s) - T0) / GIORNO, pc = n => (n / N * 100).toFixed(3) + '%';
+  const T0 = utc('2027-03-20'), N = 42, pos = s => (utc(s) - T0) / GIORNO, pc = n => (n / N * 100).toFixed(3) + '%';
   const festivi = typeof FESTIVI !== 'undefined' ? FESTIVI : [];
-  let h = `<div class="lab vuota"></div><div class="pista mesi" style="--giorni:${N}"><b style="left:0"><span class="m-full">Marzo</span><span class="m-short">Mar</span></b><b style="left:${pc(pos('2027-04-01'))}"><span class="m-full">Aprile</span><span class="m-short">Apr</span></b><b style="left:${pc(pos('2027-05-01'))}"><span class="m-full">Maggio</span><span class="m-short">Mag</span></b>`;
+  let h = `<div class="lab vuota"></div><div class="pista mesi" style="--giorni:${N}"><b style="left:0"><span class="m-full">Marzo</span><span class="m-short">Mar</span></b><b style="left:${pc(pos('2027-04-01'))}"><span class="m-full">Aprile</span><span class="m-short">Apr</span></b>`;
   for (let i = 0; i < N; i++) {
     const d = new Date(+T0 + i * GIORNO);
     if (d.getUTCDay() === 1) h += `<span style="left:${pc(i)}">${d.getUTCDate()}</span>`;
@@ -118,16 +118,16 @@ $('#cmp-b').innerHTML = VIAGGI.map(v => `<option value="${v.id}">${esc(v.nome)}<
   const imp = IMPEGNI.map(m => `<s class="imp" style="left:${pc(pos(m.da))};width:${pc(pos(m.a) - pos(m.da) + 1)}"></s>`).join('');
   const fest = festivi.map(fe => `<s class="fest" title="${esc(fe.nome)}" style="left:${pc(pos(fe.data))};width:${pc(1)}"></s>`).join('');
   h += VIAGGI.map(v => `<div class="lab">${esc(v.nome)}<small>${v.ferie} giorni di ferie</small></div><div class="pista v">${fest}${imp}<button type="button" class="barretta" data-id="${v.id}" data-corto="${dataCorta(v)}" title="${esc(v.nome)} · ${periodo(v)}" aria-label="${esc(v.nome)}, ${periodo(v)}" style="left:${pc(pos(v.da))};width:${pc(durata(v))};background:${v.colore};color:${v.testo}"><span>${durata(v)} gg</span><span>${periodo(v)}</span></button></div>`).join('');
-  h += '<div class="fondo">';
+  h += `<div class="fondo" style="--giri:${VIAGGI.length}">`;
   for (let i = 0; i < N; i++) if ([0, 6].includes(new Date(+T0 + i * GIORNO).getUTCDay())) h += `<i style="left:${pc(i)};width:${pc(1)}"></i>`;
-  h += `<em class="mese-sep" style="left:${pc(pos('2027-04-01'))}"></em><em class="mese-sep" style="left:${pc(pos('2027-05-01'))}"></em>`;
+  h += `<em class="mese-sep" style="left:${pc(pos('2027-04-01'))}"></em>`;
   h += festivi.map(fe => `<b class="festivo" style="left:${pc(pos(fe.data))};width:${pc(1)}"><span>${esc(fe.nome)}</span></b>`).join('');
   h += IMPEGNI.map(m => `<u style="left:${pc(pos(m.da))};width:${pc(pos(m.a) - pos(m.da) + 1)}"></u>`).join('');
   h += IMPEGNI.filter(m => m.nome).map(m => {
     const da = pos(m.etichettaDa || m.da), a = pos(m.etichettaA || m.a);
     return `<span class="imp-lbl" style="left:${pc(da + (a - da + 1) / 2)}">${esc(m.nome)}</span>`;
   }).join('');
-  h += '</div><p class="solo-tel">Le strisce sono le date escluse (15, 17–18 apr) e i congressi di Milano e Siena.</p><div class="spazio"></div>';
+  h += '</div><p class="solo-tel">Le strisce sono le date escluse (15, 17–18 apr) e il congresso di Milano (24–26 apr).</p><div class="spazio"></div>';
   const nCol = CLIMA.colonne.length;
   h += `<div class="lab">Che tempo fa<small>giorno / notte, giorni con pioggia</small></div><div class="pista dec testa" id="clima-testa" style="--cols:${nCol}">${CLIMA.colonne.map((c, i) => `<div data-col="${i}">${c}</div>`).join('')}</div>`;
   const tinta = p => { const k = p / 100; return `rgb(${[0, 1, 2].map(i => Math.round([252, 240, 198][i] + ([88, 146, 188][i] - [252, 240, 198][i]) * Math.min(1, k * 1.12))).join()})`; };
@@ -142,7 +142,8 @@ $('#cose').innerHTML = [
   ['Alta quota', ['Occhiali di categoria 4', 'Crema 50 e burrocacao', 'Sacco a pelo pesante, spesso si noleggia', 'Borraccia da almeno 2 litri', 'Dollari integri per la Bolivia', 'Farmaci per la quota, decisi prima di partire']]
 ].map(([t, l]) => `<div><h3>${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 $('#fonti').innerHTML = FONTI.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
-$('#crediti').innerHTML = Object.values(FOTO).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.alt)}</a>, ${esc(x.a)}, ${x.licu ? `<a href="${esc(x.licu)}" target="_blank" rel="noopener">${esc(x.lic)}</a>` : esc(x.lic)}</li>`).join('');
+const fotoUsate = [...new Set(VIAGGI.flatMap(v => v.tappe.flatMap(t => [t.foto, t.foto2])).filter(Boolean))];
+$('#crediti').innerHTML = fotoUsate.map(k => FOTO[k]).filter(Boolean).map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.alt)}</a>, ${esc(x.a)}, ${x.licu ? `<a href="${esc(x.licu)}" target="_blank" rel="noopener">${esc(x.lic)}</a>` : esc(x.lic)}</li>`).join('');
 
 /* ---- costi ---- */
 const voci = (v, s) => VOCI.map(([k, n]) => [n, v.costi[k] * (STILI[s][k] || 1), k]).filter(x => x[1]);
@@ -286,13 +287,13 @@ function conta() {
   if (fill) fill.style.width = `${n ? (k / n * 100).toFixed(1) : 0}%`;
 }
 
-/* ---- evidenziazione decadi del giro attivo nel calendario (marzo-maggio) ---- */
+/* ---- evidenziazione decadi del giro attivo nel calendario (marzo-aprile) ---- */
 function segnaDecadi(v) {
   const a = utc(v.da), b = utc(v.a);
   const decade = d => {
-    const m = d.getUTCMonth(), g = d.getUTCDate();
-    if (m === 2) return 0;
-    return (m === 4 ? 4 : 1) + (g <= 10 ? 0 : g <= 20 ? 1 : 2);
+    if (d.getUTCMonth() === 2) return 0;
+    const g = d.getUTCDate();
+    return 1 + (g <= 10 ? 0 : g <= 20 ? 1 : 2);
   };
   const d0 = decade(a), d1 = decade(b);
   document.querySelectorAll('#clima-testa div, .clima-riga div').forEach(el => {
@@ -320,7 +321,7 @@ function mostra(v, muovi) {
   }
 
   // Eco fotografico in apertura: immagine simbolo del giro (non l'aeroporto di arrivo!)
-  const HERO_FOTO = { patagonia: 'fitzroy', laghi: 'bariloche', deserto: 'salar', peru: 'machu', ande: 'colorada' };
+  const HERO_FOTO = { patagonia: 'fitzroy', laghi: 'bariloche', deserto: 'salar' };
   const firstFoto = HERO_FOTO[v.id] || v.tappe.find(t => t.foto)?.foto || 'fitzroy';
   const eco = $('#hero-eco-img');
   if (eco && FOTO[firstFoto] && eco.getAttribute('src') !== FOTO[firstFoto].f) {
